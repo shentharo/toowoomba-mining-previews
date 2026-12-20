@@ -112,7 +112,10 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <img class="hero-bg" src="./assets/hero-workshop.jpg" alt="Mining dozer fitted with engineered safety-yellow access stairs and handrails inside a Toowoomba fabrication workshop" />
+      <video class="hero-bg hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="./assets/hero-workshop.jpg" aria-hidden="true">
+        <source src="./assets/hero-workshop.mp4" type="video/mp4" />
+      </video>
+      <canvas class="hero-fx" id="heroFxCanvas" aria-hidden="true"></canvas>
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
@@ -154,6 +157,11 @@
           </div>
         </div>
       </div>
+
+      <button type="button" class="hero-motion-btn" id="motionToggleBtn" aria-pressed="false" aria-label="Pause hero motion">
+        <span class="motion-dot" aria-hidden="true"></span>
+        <span id="motionToggleLabel">Pause Motion</span>
+      </button>
     </section>
 
     <!-- Compliance Strip -->

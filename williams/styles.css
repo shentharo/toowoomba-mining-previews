@@ -383,18 +383,71 @@ a { color: inherit; }
   z-index: 0;
 }
 
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: var(--hero-grad);
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   max-width: 760px;
   color: var(--hero-text);
+}
+
+.hero-motion-btn {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 4;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 13, 16, 0.68);
+  color: #e5e7eb;
+  font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.hero-motion-btn:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.motion-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hero-motion-btn.is-paused .motion-dot {
+  background: #6b7280;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fx { display: none; }
 }
 
 .hero-kicker {

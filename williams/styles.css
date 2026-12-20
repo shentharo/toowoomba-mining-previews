@@ -268,9 +268,9 @@ a { color: inherit; }
   top: 0;
   left: 0;
   width: 100%;
-  aspect-ratio: 671 / 292;
-  /* Leaves ONLY the brushed silver-steel bolted cutting edge visible at the top */
-  transform: translate3d(0, -85.4%, 0);
+  aspect-ratio: 1269 / 546;
+  /* Keeps all 6 bolted black steel plates + top hex bolts cleanly visible along top of the A4 sheet */
+  transform: translate3d(0, -84.6%, 0);
   transition: transform 1550ms cubic-bezier(0.22, 0.86, 0.24, 1);
   will-change: transform;
   z-index: 10;
@@ -336,160 +336,68 @@ a { color: inherit; }
   opacity: 0;
 }
 
-/* Navigation locked squarely onto the silver steel bolted cutting edge */
+/* Full-blade hotspot layer — zero fake CSS buttons; 100% photographed steel & lettering */
 .cutting-edge-nav {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 15.07%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3.7% 0 3.4%;
-  gap: 14px;
+  inset: 0;
   z-index: 30;
-  pointer-events: auto;
-}
-
-/* Shared ultra-realistic matte-black sandblasted steel plate mounted onto the blade */
-.steel-plate {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  background-color: #101215;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 14%, transparent 45%, rgba(0, 0, 0, 0.34) 88%, rgba(0, 0, 0, 0.56) 100%),
-    url("./assets/black-steel-plate.webp");
-  background-size: 100% 100%, 260px auto;
-  background-repeat: no-repeat, repeat;
-  background-position: center, center;
-  border-radius: 2px;
-  border: 1px solid #040506;
-  border-top-color: #464c54;
-  border-bottom: 2.5px solid #040506;
-  /* Physical plate thickness + realistic ambient-occlusion cast shadow onto silver blade steel */
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 1px 0 0 rgba(255, 255, 255, 0.09),
-    inset -1px 0 0 rgba(0, 0, 0, 0.62),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
-    0 1px 0 rgba(255, 255, 255, 0.26),
-    0 3px 5px rgba(0, 0, 0, 0.72),
-    0 6px 12px rgba(0, 0, 0, 0.42);
-  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
-}
-
-.steel-plate:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    inset -1px 0 0 rgba(0, 0, 0, 0.65),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
-    0 1px 0 rgba(255, 255, 255, 0.28),
-    0 5px 8px rgba(0, 0, 0, 0.78),
-    0 9px 16px rgba(0, 0, 0, 0.48);
-}
-
-/* Realistic machined hex-socket bolts recessed into the black steel plates */
-.hex-bolt {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, #1b1e22 0 1.4px, transparent 1.6px),
-    conic-gradient(from 35deg, #c7cfd8, #4d545e, #e4eaf0, #3a4048, #aeb7c2, #2b3037, #c7cfd8);
-  box-shadow:
-    0 0 0 0.75px #07080a,
-    inset 0 0.6px 0.6px rgba(255, 255, 255, 0.55),
-    0 1px 1px rgba(0, 0, 0, 0.85);
   pointer-events: none;
 }
-.hb-tl { top: 4px; left: 5px; }
-.hb-tr { top: 4px; right: 5px; }
-.hb-bl { bottom: 4px; left: 5px; }
-.hb-br { bottom: 4px; right: 5px; }
-.hb-ml { top: 50%; left: 6px; transform: translateY(-50%); }
-.hb-mr { top: 50%; right: 6px; transform: translateY(-50%); }
 
-/* Far Left: Official Williams Equipment Engineering Logo mounted untouched on black steel */
-.brand-steel-plate {
-  height: 79%;
-  max-height: 60px;
-  padding: 4px 18px;
-  background-color: #050607;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.01) 18%, transparent 52%, rgba(0, 0, 0, 0.48) 100%),
-    url("./assets/black-steel-plate.webp");
-  flex-shrink: 0;
-}
-
-.williams-official-logo {
+.blade-hotspot {
+  position: absolute;
+  top: 85.0%;
+  height: 12.6%;
+  pointer-events: auto;
   display: block;
-  height: 100%;
-  max-height: 50px;
-  width: auto;
-  object-fit: contain;
-  /* Drops pure #000 logo canvas cleanly into the real sandblasted black steel grain */
-  mix-blend-mode: lighten;
-  filter: contrast(1.06) brightness(1.04);
-  user-select: none;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 150ms ease, box-shadow 150ms ease;
 }
 
-/* Far Right: 5 Heavy Matte-Black Bolted Steel Plates */
-.blade-nav-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 68%;
-  max-height: 50px;
+/* Subtle natural specular glint across the real photographed steel plate on hover */
+.blade-hotspot:hover {
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0.11) 48%,
+    rgba(255, 255, 255, 0) 82%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
-.nav-steel-plate {
-  height: 100%;
-  padding: 0 20px;
-  white-space: nowrap;
+.blade-hotspot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Machined / Forged Industrial Metal Lettering mounted on black steel */
-.metal-label {
-  display: inline-block;
-  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", Impact, sans-serif;
-  font-size: 16.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1;
-  text-transform: uppercase;
-  /* Raised raw-steel / brushed titanium metallic sheen */
-  background: linear-gradient(180deg, #f9fafb 0%, #d9dfe6 38%, #8f98a4 56%, #d5dce4 80%, #a5aeb9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1.4px 0 rgba(0, 0, 0, 0.95)) drop-shadow(0 -0.4px 0 rgba(255, 255, 255, 0.18));
-  transition: filter 140ms ease;
-}
+/* Exact coordinates measured from 1269x546 dozer-blade.webp grid */
+.hs-williams     { left: 2.0%;  width: 19.8%; }
+.hs-capabilities { left: 38.0%; width: 11.7%; }
+.hs-access       { left: 50.1%; width: 11.3%; }
+.hs-fab          { left: 61.9%; width: 11.3%; }
+.hs-fitout       { left: 73.6%; width: 11.3%; }
+.hs-quote        { left: 85.3%; width: 11.7%; }
 
-/* Hover warms letters to machined brass/CAT gold while keeping the plate matte black */
-.nav-steel-plate:hover .metal-label,
-.nav-steel-quote .metal-label {
-  background: linear-gradient(180deg, #fff0a6 0%, #f5c327 42%, #b88400 58%, #f0b915 82%, #c48d00 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.nav-steel-quote:hover .metal-label {
-  filter: drop-shadow(0 1.4px 0 rgba(0, 0, 0, 0.98)) drop-shadow(0 0 6px rgba(245, 195, 39, 0.35));
-}
-
-.mobile-steel-btn {
+.mobile-blade-btn {
   display: none;
-  height: 66%;
-  padding: 0 18px;
+  position: absolute;
+  right: 2.4%;
+  top: 85.4%;
+  height: 11.8%;
+  padding: 0 12px;
+  pointer-events: auto;
+  background: rgba(12, 14, 17, 0.9);
+  color: #f3f5f8;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -1372,16 +1280,12 @@ a.contact-row:hover { border-color: var(--accent); }
   .split-reverse .split-media { order: 0; }
   .split-reverse .split-body { order: 0; }
   .builder-summary { position: static; }
-  .nav-steel-plate { padding: 0 13px; }
-  .metal-label { font-size: 13.5px; letter-spacing: 0.07em; }
-  .brand-steel-plate { padding: 3px 13px; }
 }
 
 @media (max-width: 780px) {
   .a4-shell { width: 100%; border-left: none; border-right: none; box-shadow: none; }
-  .blade-nav-right { display: none; }
-  .mobile-steel-btn { display: inline-flex; }
-  .brand-steel-plate { height: 78%; padding: 3px 12px; }
+  .hs-capabilities, .hs-access, .hs-fab, .hs-fitout, .hs-quote { display: none; }
+  .mobile-blade-btn { display: inline-flex; align-items: center; justify-content: center; }
   .container { width: min(100% - 28px, 1060px); }
   .preview-bar-inner { gap: 8px; }
   .preview-label, .ups-pill-label { display: none; }

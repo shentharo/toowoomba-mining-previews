@@ -287,7 +287,7 @@
     grit = [];
 
     const W = dirtCanvas.width; // 1140
-    const bladeH = W * (292 / 671); // ~496px
+    const bladeH = W * (546 / 1269); // ~490px
     const moundW = W * 0.91;
     const moundH = moundW * (dirtImg.naturalHeight / dirtImg.naturalWidth) * 1.16;
     const moundX = W * 0.045;

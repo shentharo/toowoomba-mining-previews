@@ -135,33 +135,35 @@ a { color: inherit; }
 }
 
 .preview-bar-inner {
-  min-height: 50px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 6px 0;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 5px 0;
 }
 
 .theme-group {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .preview-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: #9ca3af;
+  white-space: nowrap;
 }
 
 .theme-pills {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 5px;
+  flex-wrap: nowrap;
 }
 
 .theme-btn {
@@ -169,12 +171,13 @@ a { color: inherit; }
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
   color: #d1d5db;
-  font: 600 12px/1 "Inter", sans-serif;
-  padding: 7px 11px;
+  font: 600 11.5px/1 "Inter", sans-serif;
+  padding: 6px 9px;
   border-radius: 7px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 140ms ease;
 }
@@ -213,8 +216,8 @@ a { color: inherit; }
 
 .ups-pill-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #fb923c;
   white-space: nowrap;
@@ -759,11 +762,12 @@ a { color: inherit; }
 .hero h1 {
   margin: 0 0 8px;
   font-family: "Barlow Condensed", "Inter", sans-serif;
-  font-size: clamp(32px, 4.2vw, 46px);
+  font-size: clamp(30px, 3.6vw, 41px);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--text);
 }
 
@@ -811,24 +815,25 @@ a { color: inherit; }
   background: var(--compliance-bg);
   color: var(--compliance-ink);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .compliance-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 13px 0;
+  gap: 12px;
+  padding: 12px 0;
 }
 .compliance-inner span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 /* ---------- Sections ---------- */
@@ -1103,7 +1108,7 @@ a { color: inherit; }
 
 .builder-summary {
   position: sticky;
-  top: 138px;
+  top: 96px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
@@ -1343,6 +1348,7 @@ a.contact-row:hover { border-color: var(--accent); }
   .split-reverse .split-media { order: 0; }
   .split-reverse .split-body { order: 0; }
   .builder-summary { position: static; }
+  .compliance-inner { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
 }
 
 @media (max-width: 780px) {
@@ -1395,7 +1401,7 @@ a.contact-row:hover { border-color: var(--accent); }
 
   /* Dedicated 2-plate mobile blade scaled smoothly so WILLIAMS + MENU fill the full phone width */
   .blade-rig {
-    --blade-lift-y: -84.0%;
+    --blade-lift-y: -84.7%;
     --blade-peek-y: -38%;
     left: -14%;
     width: 128%;
@@ -1413,7 +1419,7 @@ a.contact-row:hover { border-color: var(--accent); }
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(128vw * 0.0685);
+    top: calc(128vw * 0.0655);
     background: rgba(11, 13, 17, 0.97);
     backdrop-filter: blur(12px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.72);
@@ -1423,7 +1429,7 @@ a.contact-row:hover { border-color: var(--accent); }
   }
 
   /* Clear the taller zoomed mobile blade cutting edge cleanly */
-  .hero { padding-top: calc(128vw * 0.0685); }
+  .hero { padding-top: calc(128vw * 0.0655); }
   .hero-band { padding: 14px 0 20px; }
   .hero-top-row { gap: 8px; margin-bottom: 10px; }
   .hero-kicker {
@@ -1443,7 +1449,8 @@ a.contact-row:hover { border-color: var(--accent); }
   .metric-val { font-size: 21px; }
   .metric-label { font-size: 11px; }
 
-  .compliance-inner { justify-content: center; gap: 8px 14px; padding: 11px 0; font-size: 14px; }
+  .compliance-strip { font-size: 12px; letter-spacing: 0.03em; }
+  .compliance-inner { justify-content: center; gap: 7px 14px; padding: 10px 0; }
   .cap-grid, .module-grid { grid-template-columns: 1fr; }
   .section { padding: 44px 0; }
 }

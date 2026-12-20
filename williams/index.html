@@ -37,77 +37,101 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Sticky Preview Theme Bar with Urban Print Studio Melbourne logo top-right -->
-  <div class="preview-bar" role="region" aria-label="Concept theme switcher">
-    <div class="container preview-bar-inner">
-      <div class="theme-group">
-        <span class="preview-label">Preview Theme</span>
-        <div class="theme-pills" role="tablist" aria-label="Visual themes">
-          <button class="theme-btn is-active" type="button" role="tab" aria-selected="true" data-theme-set="forge">
-            <span class="swatch swatch-forge" aria-hidden="true"></span>Forge Dark Steel
-          </button>
-          <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="quarry">
-            <span class="swatch swatch-quarry" aria-hidden="true"></span>High-Vis Quarry Light
-          </button>
-          <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="navy">
-            <span class="swatch swatch-navy" aria-hidden="true"></span>Executive Precision Navy
-          </button>
+  <!-- Centered A4 Website Shell with visible desktop side buffers -->
+  <div class="a4-shell">
+    <!-- Top Preview Theme Bar (non-sticky so only the dozer blade cutting edge locks on scroll) -->
+    <div class="preview-bar" role="region" aria-label="Concept theme switcher">
+      <div class="container preview-bar-inner">
+        <div class="theme-group">
+          <span class="preview-label">Preview Theme</span>
+          <div class="theme-pills" role="tablist" aria-label="Visual themes">
+            <button class="theme-btn is-active" type="button" role="tab" aria-selected="true" data-theme-set="forge">
+              <span class="swatch swatch-forge" aria-hidden="true"></span>Forge Dark Steel
+            </button>
+            <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="quarry">
+              <span class="swatch swatch-quarry" aria-hidden="true"></span>High-Vis Quarry Light
+            </button>
+            <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="navy">
+              <span class="swatch swatch-navy" aria-hidden="true"></span>Executive Precision Navy
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div class="ups-brand-chip" title="30-minute website mockup by Urban Print Studio Melbourne — link expires 3 Jan 2027">
-        <span class="ups-pill-label">30-Min Mockup · Expires 3 Jan 2027</span>
-        <img class="ups-logo" src="./assets/logo.png" alt="Urban Print Studio Melbourne" />
+        <div class="ups-brand-chip" title="30-minute website mockup by Urban Print Studio Melbourne — link expires 3 Jan 2027">
+          <span class="ups-pill-label">30-Min Mockup · Expires 3 Jan 2027</span>
+          <img class="ups-logo" src="./assets/logo.png" alt="Urban Print Studio Melbourne" />
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Site Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Williams Equipment Engineering Home">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M4 7L9.5 21H12.2L14 15.2L15.8 21H18.5L24 7H20.9L17.1 17.5L15.2 11H12.8L10.9 17.5L7.1 7H4Z" fill="currentColor" />
-            <rect x="3" y="23.5" width="22" height="2.2" rx="1" fill="currentColor" opacity="0.7" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Williams</span>
-          <span class="brand-sub">Equipment Engineering · Toowoomba</span>
-        </div>
-      </a>
+    <!-- Lifting Dozer Blade Header with Bolted Black Steel Plates -->
+    <header class="blade-stage is-dirt" id="bladeStage">
+      <div class="blade-intro-dim" aria-hidden="true"></div>
+      <canvas class="dirt-canvas" id="dirtCanvas" width="1140" height="860" aria-hidden="true"></canvas>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <div class="blade-rig" id="bladeRig">
+        <div class="dirt-mound-wrap" id="dirtMoundWrap" aria-hidden="true">
+          <img class="dirt-mound-img" src="./assets/blade-dirt.webp" alt="" />
+        </div>
+
+        <img class="blade-img" src="./assets/dozer-blade.webp" alt="" aria-hidden="true" />
+
+        <nav class="cutting-edge-nav" aria-label="Primary navigation">
+          <!-- Far Left: Official Williams Equipment Engineering Logo on Bolted Black Steel Plate -->
+          <a href="#top" class="steel-plate brand-steel-plate" aria-label="Williams Equipment Engineering Home">
+            <span class="hex-bolt hb-tl" aria-hidden="true"></span>
+            <span class="hex-bolt hb-tr" aria-hidden="true"></span>
+            <span class="hex-bolt hb-bl" aria-hidden="true"></span>
+            <span class="hex-bolt hb-br" aria-hidden="true"></span>
+            <img class="williams-official-logo" src="./assets/williams-logo.png" alt="Williams Equipment Engineering" />
+          </a>
+
+          <!-- Far Right: Heavy Matte-Black Bolted Steel Plates with Forged Metallic Letters -->
+          <div class="blade-nav-right">
+            <a class="steel-plate nav-steel-plate" href="#capabilities">
+              <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+              <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+              <span class="metal-label">Capabilities</span>
+            </a>
+            <a class="steel-plate nav-steel-plate" href="#access-systems">
+              <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+              <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+              <span class="metal-label">Access</span>
+            </a>
+            <a class="steel-plate nav-steel-plate" href="#fabrication">
+              <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+              <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+              <span class="metal-label">Fab &amp; Paint</span>
+            </a>
+            <a class="steel-plate nav-steel-plate" href="#configurator">
+              <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+              <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+              <span class="metal-label">Fit-Out</span>
+            </a>
+            <a class="steel-plate nav-steel-plate nav-steel-quote" href="#configurator">
+              <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+              <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+              <span class="metal-label">Quote</span>
+            </a>
+          </div>
+
+          <button class="steel-plate mobile-steel-btn" type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="hex-bolt hb-ml" aria-hidden="true"></span>
+            <span class="hex-bolt hb-mr" aria-hidden="true"></span>
+            <span class="metal-label">Menu</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
         <a href="#capabilities">Capabilities</a>
         <a href="#access-systems">Access Systems</a>
         <a href="#fabrication">Fabrication &amp; Paint</a>
         <a href="#configurator">Fit-Out Builder</a>
         <a href="#coverage">Coverage</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="tel:0746330917" class="phone-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          (07) 4633 0917
-        </a>
-        <a href="#configurator" class="btn btn-primary btn-sm">Request Spec Quote</a>
+        <a href="tel:0746330917" class="mobile-call">Call (07) 4633 0917</a>
       </div>
-
-      <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#access-systems">Access Systems</a>
-      <a href="#fabrication">Fabrication &amp; Paint</a>
-      <a href="#configurator">Fit-Out Builder</a>
-      <a href="#coverage">Coverage</a>
-      <a href="tel:0746330917" class="mobile-call">Call (07) 4633 0917</a>
-    </div>
-  </header>
+    </header>
 
   <main id="top">
     <!-- Hero -->
@@ -160,9 +184,9 @@
         </div>
       </div>
 
-      <button type="button" class="hero-motion-btn" id="replayRevealBtn" aria-label="Replay hero reveal animation">
+      <button type="button" class="hero-motion-btn" id="replayRevealBtn" aria-label="Replay blade drop and hero reveal animation">
         <span class="motion-dot" aria-hidden="true"></span>
-        <span>Replay Reveal</span>
+        <span>Replay Blade Drop</span>
       </button>
     </section>
 
@@ -491,6 +515,7 @@
       </div>
     </div>
   </footer>
+  </div>
 
   <script src="./app.js"></script>
 </body>

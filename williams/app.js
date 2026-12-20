@@ -234,6 +234,8 @@
 
   let rafId = null;
   let timers = [];
+  let scrollTimer1 = null;
+  let scrollTimer2 = null;
   let spriteBank = [];
   let clods = [];
   let grains = [];
@@ -242,9 +244,15 @@
   let isScrollPeeking = false;
   let scrollCooldownUntil = 0;
 
+  function clearScrollTimers() {
+    if (scrollTimer1) { clearTimeout(scrollTimer1); scrollTimer1 = null; }
+    if (scrollTimer2) { clearTimeout(scrollTimer2); scrollTimer2 = null; }
+  }
+
   function clearBladeAnim() {
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     while (timers.length) clearTimeout(timers.pop());
+    clearScrollTimers();
   }
 
   function seededRandom(seed) {
@@ -648,7 +656,7 @@
     bladeStage.classList.remove("is-reset-instant");
     triggerHeroReveal();
 
-    // Stage 1 (360ms): Hydraulic jiggle shakes initial loose crumbs & dust free
+    // Stage 1 (360ms): Snappy hydraulic jiggle shakes initial loose crumbs & dust free
     timers.push(setTimeout(() => {
       bladeStage.classList.add("is-jiggling");
       clods = [];
@@ -658,49 +666,54 @@
       const jt0 = performance.now();
       animateCascade(jt0, jt0);
 
-      // Stage 2 (840ms): Full prettier dirt cascade releases as blade lifts smoothly up
+      // Stage 2 (920ms): Full prettier dirt cascade releases as blade lifts smoothly up
       timers.push(setTimeout(() => {
         const go = () => {
           spawnPrettyDirtCascade(Date.now(), 0, true);
           bladeStage.classList.remove("is-dirt", "is-jiggling");
           bladeStage.classList.add("is-animating-drop");
+          // Release intro lock right as lift begins so user can scroll immediately
+          isIntroRunning = false;
+          scrollCooldownUntil = 0;
           if (!rafId) {
             const t0 = performance.now();
             animateCascade(t0, t0);
           }
           timers.push(setTimeout(() => {
             bladeStage.classList.remove("is-animating-drop");
-            isIntroRunning = false;
-            scrollCooldownUntil = performance.now() + 700;
           }, 1520));
         };
         if (dirtImg && dirtImg.complete && dirtImg.naturalWidth) go();
         else if (dirtImg) dirtImg.addEventListener("load", go, { once: true });
-      }, 480));
+      }, 560));
     }, 360));
   }
 
-  // Scroll-up blade motion: scrolling DOWN does nothing; scrolling UP drops blade down then lifts back up
+  // Scroll-up blade motion across scroll, wheel, AND touch:
+  // Scrolling DOWN always does nothing; scrolling UP drops the blade down then lifts right back up.
   let lastScrollY = window.scrollY || 0;
   let upAccum = 0;
+  let lastTouchY = null;
 
   function triggerScrollBladeCycle() {
     if (!bladeStage || isIntroRunning || isScrollPeeking) return;
     const now = performance.now();
     if (now < scrollCooldownUntil) return;
     isScrollPeeking = true;
-    bladeStage.classList.remove("is-scroll-return");
+    clearScrollTimers();
+    bladeStage.classList.remove("is-animating-drop", "is-scroll-return");
     bladeStage.classList.add("is-scroll-peek");
 
-    timers.push(setTimeout(() => {
+    // Hold briefly at lowered depth, then lift smoothly back up to docked cutting edge
+    scrollTimer1 = setTimeout(() => {
       bladeStage.classList.remove("is-scroll-peek");
       bladeStage.classList.add("is-scroll-return");
-      timers.push(setTimeout(() => {
+      scrollTimer2 = setTimeout(() => {
         bladeStage.classList.remove("is-scroll-return");
         isScrollPeeking = false;
-        scrollCooldownUntil = performance.now() + 950;
-      }, 780));
-    }, 440));
+        scrollCooldownUntil = performance.now() + 180;
+      }, 620);
+    }, 280);
   }
 
   window.addEventListener("scroll", () => {
@@ -709,15 +722,41 @@
     lastScrollY = currentY;
     if (isIntroRunning) return;
     if (delta > 0) {
-      // Scrolling down: reset accumulator, do nothing
       upAccum = 0;
-    } else if (delta < 0 && currentY > 12) {
-      // Scrolling up: drop blade down briefly then lift back up
+    } else if (delta < 0) {
       upAccum += Math.abs(delta);
-      if (upAccum >= 22) {
+      if (upAccum >= 12) {
         upAccum = 0;
         triggerScrollBladeCycle();
       }
+    }
+  }, { passive: true });
+
+  window.addEventListener("wheel", (e) => {
+    if (isIntroRunning) return;
+    if (e.deltaY > 4) {
+      upAccum = 0;
+    } else if (e.deltaY < -6) {
+      triggerScrollBladeCycle();
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length) {
+      lastTouchY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (isIntroRunning || !e.touches || !e.touches.length || lastTouchY === null) return;
+    const y = e.touches[0].clientY;
+    const fingerDelta = y - lastTouchY;
+    lastTouchY = y;
+    // Dragging finger DOWN scrolls the page UP
+    if (fingerDelta > 14) {
+      triggerScrollBladeCycle();
+    } else if (fingerDelta < -10) {
+      upAccum = 0;
     }
   }, { passive: true });
 

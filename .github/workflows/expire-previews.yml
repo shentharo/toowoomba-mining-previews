@@ -1,0 +1,80 @@
+name: Expire Preview Sites
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC (12:00 PM AEST / Brisbane)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Delete expired preview folders
+        id: expire
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+          try:
+              from zoneinfo import ZoneInfo
+              today = datetime.datetime.now(ZoneInfo("Australia/Brisbane")).date()
+          except Exception:
+              today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=10)).date()
+
+          manifest_path = Path("expiry-manifest.json")
+          if not manifest_path.exists():
+              print("No expiry-manifest.json found; nothing to do.")
+              raise SystemExit(0)
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          remaining = {}
+          removed = []
+
+          for folder, expiry_str in manifest.items():
+              expiry_date = datetime.date.fromisoformat(expiry_str)
+              if today >= expiry_date:
+                  target = Path(folder)
+                  # Safety: only allow single-segment relative folders inside repo root
+                  if target.is_absolute() or ".." in target.parts or len(target.parts) != 1:
+                      print(f"Skipping unsafe manifest entry: {folder}")
+                      remaining[folder] = expiry_str
+                      continue
+                  if target.exists() and target.is_dir():
+                      shutil.rmtree(target)
+                      removed.append(folder)
+                      print(f"EXPIRED & DELETED: {folder} (expiry {expiry_str}, today {today})")
+                  else:
+                      removed.append(folder)
+                      print(f"EXPIRED (already absent): {folder} (expiry {expiry_str}, today {today})")
+              else:
+                  remaining[folder] = expiry_str
+                  print(f"KEEP: {folder} (expiry {expiry_str}, today {today})")
+
+          if removed:
+              manifest_path.write_text(json.dumps(remaining, indent=2) + "\n", encoding="utf-8")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write("changed=true\n")
+                  fh.write(f"summary={', '.join(removed)}\n")
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write("changed=false\n")
+          PY
+
+      - name: Commit and push removals
+        if: steps.expire.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Auto-expire preview(s): ${{ steps.expire.outputs.summary }}"
+          git push origin main

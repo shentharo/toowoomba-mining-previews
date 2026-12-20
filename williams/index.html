@@ -111,24 +111,26 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero">
-      <video class="hero-bg hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="./assets/hero-workshop.jpg" aria-hidden="true">
-        <source src="./assets/hero-workshop.mp4" type="video/mp4" />
-      </video>
-      <canvas class="hero-fx" id="heroFxCanvas" aria-hidden="true"></canvas>
+    <section class="hero" id="heroSection">
+      <div class="hero-stage" aria-hidden="true">
+        <img class="hero-bg hero-reveal-img" src="./assets/hero-workshop.jpg" alt="" />
+        <div class="hero-blackout"></div>
+        <div class="hero-sweep-beam"></div>
+        <div class="hero-ambient-glow"></div>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <div class="hero-kicker">
+        <div class="hero-kicker hero-anim hero-anim-1">
           <span class="dot" aria-hidden="true"></span>
           4 Watson Court, Torrington · Toowoomba QLD 4350
         </div>
-        <h1>Mine-Spec Engineering &amp; Heavy Fabrication Built To Last.</h1>
-        <p class="hero-lead">
+        <h1 class="hero-anim hero-anim-2">Mine-Spec Engineering &amp; Heavy Fabrication Built To Last.</h1>
+        <p class="hero-lead hero-anim hero-anim-3">
           Practical, fit-for-purpose equipment modifications, custom access systems, boilermaking, service vehicles, and abrasive blast &amp; paint — engineered out of Toowoomba for Queensland’s toughest mining, civil, and agricultural fleets.
         </p>
 
-        <div class="hero-ctas">
+        <div class="hero-ctas hero-anim hero-anim-4">
           <a href="#configurator" class="btn btn-primary btn-lg">
             Configure Fit-Out Spec
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -138,7 +140,7 @@
           </a>
         </div>
 
-        <div class="hero-metrics" aria-label="Key workshop highlights">
+        <div class="hero-metrics hero-anim hero-anim-5" aria-label="Key workshop highlights">
           <div class="metric">
             <span class="metric-val">MDG15</span>
             <span class="metric-label">Machine Compliance Audits</span>
@@ -158,9 +160,9 @@
         </div>
       </div>
 
-      <button type="button" class="hero-motion-btn" id="motionToggleBtn" aria-pressed="false" aria-label="Pause hero motion">
+      <button type="button" class="hero-motion-btn" id="replayRevealBtn" aria-label="Replay hero reveal animation">
         <span class="motion-dot" aria-hidden="true"></span>
-        <span id="motionToggleLabel">Pause Motion</span>
+        <span>Replay Reveal</span>
       </button>
     </section>
 

@@ -214,7 +214,7 @@
 
   renderSummary();
 
-  // ---------- Lifting Dozer Blade, Shattering Dirt & Hero Reveal ----------
+  // ---------- Lifting Dozer Blade: Jiggle, Prettier Dirt Cascade & Scroll-Up Drop ----------
   const heroSection = document.getElementById("heroSection");
   const replayBtn = document.getElementById("replayRevealBtn");
   const bladeStage = document.getElementById("bladeStage");
@@ -233,10 +233,19 @@
   }
 
   let rafId = null;
-  let timerId = null;
-  let chunks = [];
+  let timers = [];
+  let spriteBank = [];
+  let clods = [];
+  let grains = [];
   let dust = [];
-  let grit = [];
+  let isIntroRunning = false;
+  let isScrollPeeking = false;
+  let scrollCooldownUntil = 0;
+
+  function clearBladeAnim() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    while (timers.length) clearTimeout(timers.pop());
+  }
 
   function seededRandom(seed) {
     let s = seed % 2147483647;
@@ -247,160 +256,261 @@
     };
   }
 
-  function makeIrregularClip(rng, w, h) {
-    const sides = 7 + Math.floor(rng() * 4);
-    const pts = [];
-    for (let i = 0; i < sides; i++) {
-      const ang = (i / sides) * Math.PI * 2 + (rng() - 0.5) * 0.28;
-      const jitter = 0.72 + rng() * 0.42;
-      pts.push([Math.cos(ang) * (w * 0.5) * jitter, Math.sin(ang) * (h * 0.5) * jitter]);
+  // Keep canvas height synchronized cleanly to actual rendered buffer
+  function syncCanvasSize() {
+    if (!dirtCanvas || !bladeStage) return { W: 1140, H: 860 };
+    const W = Math.max(320, Math.round(bladeStage.getBoundingClientRect().width || 1140));
+    const H = Math.round(Math.max(460, Math.min(860, W * 0.72 + 120)));
+    if (dirtCanvas.width !== W || dirtCanvas.height !== H) {
+      dirtCanvas.width = W;
+      dirtCanvas.height = H;
     }
-    return pts;
+    dirtCanvas.style.height = H + "px";
+    return { W, H };
   }
 
-  function getDirtOpaqueTest(img) {
-    try {
-      const sampleW = 140;
-      const sampleH = Math.max(20, Math.round(sampleW * (img.naturalHeight / img.naturalWidth)));
+  // Build 18 soft-feathered 3D-shaded real-photo soil/pebble sprites (zero harsh polygon cut edges!)
+  function ensureSpriteBank(img) {
+    if (spriteBank.length || !img || !img.complete || !img.naturalWidth) return;
+    const rng = seededRandom(202612);
+    const natW = img.naturalWidth;
+    const natH = img.naturalHeight;
+
+    for (let i = 0; i < 18; i++) {
+      const sz = 44 + Math.floor(rng() * 20);
       const off = document.createElement("canvas");
-      off.width = sampleW;
-      off.height = sampleH;
+      off.width = sz;
+      off.height = sz;
       const octx = off.getContext("2d");
-      octx.drawImage(img, 0, 0, sampleW, sampleH);
-      const data = octx.getImageData(0, 0, sampleW, sampleH).data;
-      return (u, v) => {
-        const sx = Math.min(sampleW - 1, Math.floor(u * sampleW));
-        const sy = Math.min(sampleH - 1, Math.floor(v * sampleH));
-        return data[(sy * sampleW + sx) * 4 + 3] >= 70;
-      };
-    } catch {
-      // Fallback parabolic mound mask if canvas readback is tainted
-      return (u, v) => v > 0.16 + Math.pow((u - 0.5) * 1.9, 2) * 0.78;
+
+      // Pick a rich soil/clod patch from the real mound photograph
+      const patchW = natW * (0.045 + rng() * 0.045);
+      const patchH = natH * (0.20 + rng() * 0.22);
+      const sx = natW * (0.12 + rng() * 0.72) - patchW * 0.5;
+      const sy = natH * (0.42 + rng() * 0.44) - patchH * 0.5;
+
+      // Soft organic multi-lobe silhouette mask so edges look crumbly & natural
+      octx.save();
+      octx.beginPath();
+      const sides = 10;
+      for (let s = 0; s < sides; s++) {
+        const ang = (s / sides) * Math.PI * 2;
+        const rad = (sz * 0.42) * (0.76 + rng() * 0.24);
+        const px = sz * 0.5 + Math.cos(ang) * rad;
+        const py = sz * 0.5 + Math.sin(ang) * rad;
+        if (s === 0) octx.moveTo(px, py);
+        else octx.lineTo(px, py);
+      }
+      octx.closePath();
+      octx.clip();
+
+      octx.drawImage(
+        img,
+        Math.max(0, Math.min(natW - patchW, sx)),
+        Math.max(0, Math.min(natH - patchH, sy)),
+        patchW,
+        patchH,
+        0, 0, sz, sz
+      );
+
+      // Subtle 3D daylight top highlight + earthy underside shadow
+      const shade = octx.createLinearGradient(0, 0, 0, sz);
+      shade.addColorStop(0, "rgba(255, 224, 185, 0.14)");
+      shade.addColorStop(0.55, "rgba(0, 0, 0, 0)");
+      shade.addColorStop(1, "rgba(22, 10, 4, 0.42)");
+      octx.fillStyle = shade;
+      octx.fillRect(0, 0, sz, sz);
+      octx.restore();
+
+      // Feather outer alpha smoothly so zero harsh cutout edge ever appears
+      octx.globalCompositeOperation = "destination-in";
+      const feather = octx.createRadialGradient(sz * 0.5, sz * 0.5, sz * 0.18, sz * 0.5, sz * 0.5, sz * 0.47);
+      feather.addColorStop(0, "rgba(0,0,0,1)");
+      feather.addColorStop(0.68, "rgba(0,0,0,0.92)");
+      feather.addColorStop(1, "rgba(0,0,0,0)");
+      octx.fillStyle = feather;
+      octx.fillRect(0, 0, sz, sz);
+      octx.globalCompositeOperation = "source-over";
+
+      spriteBank.push(off);
     }
   }
 
-  function spawnPhotoDirtCascade(seedVal, progressSec) {
+  function getBladeGeometry(W) {
+    const isPhone = W <= 780;
+    const bladeW = isPhone ? W * 1.28 : W;
+    const bladeLeft = isPhone ? -W * 0.14 : 0;
+    const bladeH = bladeW * (isPhone ? 547 / 1269 : 546 / 1269);
+    const moundW = bladeW * 0.91;
+    const moundX = bladeLeft + bladeW * 0.045;
+    const imgRatio = (dirtImg && dirtImg.naturalWidth) ? (dirtImg.naturalHeight / dirtImg.naturalWidth) : 0.16;
+    const moundH = moundW * imgRatio * 1.16;
+    const edgeY = bladeH * (1 - 0.141);
+    return { bladeW, bladeLeft, bladeH, moundX, moundW, moundH, moundY: edgeY - moundH, edgeY };
+  }
+
+  // Light pre-drop trickle during the blade's hydraulic jiggle
+  function spawnJiggleTrickle() {
+    if (!dirtCanvas) return;
+    const { W } = syncCanvasSize();
+    const geom = getBladeGeometry(W);
+    const rng = seededRandom(Date.now());
+    const tonePalette = ["#7d4426", "#9a5630", "#593420", "#b2693a", "#4a392d", "#8d6a4e"];
+
+    for (let i = 0; i < 48; i++) {
+      const u = 0.08 + rng() * 0.84;
+      grains.push({
+        x: geom.moundX + u * geom.moundW + (rng() - 0.5) * 18,
+        y: geom.edgeY - rng() * 14,
+        vx: (u - 0.5) * 40 + (rng() - 0.5) * 35,
+        vy: 35 + rng() * 120,
+        g: 760 + rng() * 340,
+        r: 1.0 + rng() * 2.1,
+        len: 4 + rng() * 8,
+        delay: rng() * 0.34,
+        col: tonePalette[Math.floor(rng() * tonePalette.length)],
+        alpha: 0.72 + rng() * 0.28,
+        drag: 0.992,
+      });
+    }
+    for (let i = 0; i < 10; i++) {
+      const u = 0.12 + rng() * 0.76;
+      dust.push({
+        x: geom.moundX + u * geom.moundW,
+        y: geom.edgeY - 6 + rng() * 16,
+        vx: (u - 0.5) * 40 + (rng() - 0.5) * 28,
+        vy: 28 + rng() * 62,
+        r: W * (0.045 + rng() * 0.045),
+        grow: W * 0.06,
+        alpha: 0.10 + rng() * 0.09,
+        col: rng() > 0.4 ? "178, 108, 64" : "126, 86, 56",
+      });
+    }
+  }
+
+  // Prettier 3-layer photorealistic dirt cascade: soft-feathered 3D photo clods + silky grain stream + warm backlit dust
+  function spawnPrettyDirtCascade(seedVal, progressSec, append) {
     if (!dirtCanvas || !dirtImg || !dirtImg.complete || !dirtImg.naturalWidth) return;
+    ensureSpriteBank(dirtImg);
+    const { W, H } = syncCanvasSize();
+    const geom = getBladeGeometry(W);
     const rng = seededRandom(seedVal || Date.now());
-    chunks = [];
-    dust = [];
-    grit = [];
+    const scale = W / 1140;
 
-    const W = dirtCanvas.width; // 1140
-    const bladeH = W * (546 / 1269); // ~490px
-    const moundW = W * 0.91;
-    const moundH = moundW * (dirtImg.naturalHeight / dirtImg.naturalWidth) * 1.16;
-    const moundX = W * 0.045;
-    const moundY = bladeH * (1 - 0.141) - moundH;
-
-    const isOpaque = getDirtOpaqueTest(dirtImg);
-    const natW = dirtImg.naturalWidth;
-    const natH = dirtImg.naturalHeight;
-    const cols = 28;
-    const rows = 9;
-    const cellW = moundW / cols;
-    const cellH = moundH / rows;
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const u = (c + 0.5) / cols;
-        const v = (r + 0.5) / rows;
-        if (!isOpaque(u, v)) continue;
-
-        const delay = (1 - v) * 0.24 + rng() * 0.16;
-        const drawW = cellW * (1.35 + rng() * 0.72);
-        const drawH = cellH * (1.35 + rng() * 0.78);
-        const srcW = (drawW / moundW) * natW;
-        const srcH = (drawH / moundH) * natH;
-        const srcX = Math.max(0, Math.min(natW - srcW, u * natW - srcW * 0.5));
-        const srcY = Math.max(0, Math.min(natH - srcH, v * natH - srcH * 0.5));
-
-        const ch = {
-          x: moundX + u * moundW + (rng() - 0.5) * 14,
-          y: moundY + v * moundH + (rng() - 0.5) * 10,
-          w: drawW,
-          h: drawH,
-          sx: srcX,
-          sy: srcY,
-          sw: srcW,
-          sh: srcH,
-          vx: (u - 0.5) * 140 + (rng() - 0.5) * 110,
-          vy: 40 + v * 150 + rng() * 140,
-          g: 980 + rng() * 520,
-          rot: (rng() - 0.5) * 0.25,
-          vr: (rng() - 0.5) * 5.2,
-          delay,
-          alpha: 0.96 + rng() * 0.04,
-          clip: makeIrregularClip(rng, drawW, drawH),
-        };
-        if (progressSec > 0) {
-          const eff = Math.max(0, progressSec - ch.delay);
-          ch.x += ch.vx * eff;
-          ch.y += ch.vy * eff + 0.5 * ch.g * eff * eff;
-          ch.vy += ch.g * eff;
-          ch.rot += ch.vr * eff;
-        }
-        chunks.push(ch);
-      }
+    if (!append) {
+      clods = [];
+      grains = [];
+      dust = [];
     }
 
-    const crumbCols = ["#6a3b22", "#884a2a", "#4f2d1b", "#9d5730", "#3d2c23", "#735844"];
-    for (let i = 0; i < 240; i++) {
-      const u = 0.06 + (rng() + rng()) * 0.44;
+    // Layer 1: Rich warm backlit Queensland ochre & loam dust plumes
+    const dustCount = 42;
+    for (let i = 0; i < dustCount; i++) {
+      const u = 0.05 + rng() * 0.9;
+      const d = {
+        x: geom.moundX + u * geom.moundW,
+        y: geom.moundY + geom.moundH * (0.42 + rng() * 0.65),
+        vx: (u - 0.5) * 95 * scale + (rng() - 0.5) * 40 * scale,
+        vy: (80 + rng() * 130) * Math.max(0.55, scale),
+        r: W * (0.065 + rng() * 0.095),
+        grow: W * (0.055 + rng() * 0.05),
+        alpha: 0.17 + rng() * 0.17,
+        col: rng() > 0.42 ? "172, 102, 58" : "120, 78, 50",
+      };
+      if (progressSec > 0) {
+        const eff = progressSec * 0.85;
+        d.x += d.vx * eff;
+        d.y += d.vy * eff;
+        d.r += d.grow * eff;
+        d.alpha *= 0.88;
+      }
+      dust.push(d);
+    }
+
+    // Layer 2: Lush soft-feathered 3D-shaded real-photo soil clods & pebbles (~145)
+    const clodCount = 145;
+    const pScale = Math.max(0.66, W / 1020);
+    for (let i = 0; i < clodCount; i++) {
+      const u = 0.04 + ((rng() + rng()) * 0.5) * 0.92;
+      const arch = Math.sin(((u - 0.04) / 0.92) * Math.PI);
+      const v = 0.18 + rng() * 0.82;
+      const baseY = geom.edgeY - (1 - v) * geom.moundH * (0.55 + arch * 0.55);
+      const size = (12 + Math.pow(rng(), 1.35) * 26) * pScale;
+      const delay = (1 - v) * 0.22 + rng() * 0.14;
+
+      const c = {
+        x: geom.moundX + u * geom.moundW + (rng() - 0.5) * 22 * pScale,
+        y: baseY + (rng() - 0.5) * 12 * pScale,
+        vx: (u - 0.5) * 135 * pScale + (rng() - 0.5) * 85 * pScale,
+        vy: (48 + v * 145 + rng() * 125) * pScale,
+        g: (860 + rng() * 380) * pScale,
+        rot: rng() * Math.PI * 2,
+        vr: (rng() - 0.5) * 3.8,
+        sz: size,
+        sprite: spriteBank[Math.floor(rng() * spriteBank.length)],
+        delay,
+        alpha: 0.92 + rng() * 0.08,
+        drag: 0.992,
+      };
+      if (progressSec > 0) {
+        const eff = Math.max(0, progressSec - c.delay);
+        c.x += c.vx * eff;
+        c.y += c.vy * eff + 0.5 * c.g * eff * eff;
+        c.vy += c.g * eff;
+        c.rot += c.vr * eff;
+        const fadeStart = H * 0.78;
+        if (c.y > fadeStart) c.alpha *= Math.max(0, 1 - (c.y - fadeStart) / (H * 0.24));
+      }
+      clods.push(c);
+    }
+
+    // Layer 3: Soft round cascading earth crumbs & fine soil specks (NO vertical rain lines!)
+    const grainCols = [
+      "#8b4c28", "#a86236", "#643a22", "#be7440",
+      "#4f3829", "#946f50", "#734226", "#c48452"
+    ];
+    for (let i = 0; i < 420; i++) {
+      const u = 0.04 + ((rng() + rng()) * 0.5) * 0.92;
+      const arch = Math.sin(((u - 0.04) / 0.92) * Math.PI);
+      const v = rng();
+      const delay = (1 - v) * 0.26 + rng() * 0.20;
       const g = {
-        x: moundX + u * moundW + (rng() - 0.5) * 40,
-        y: moundY + moundH * (0.28 + rng() * 0.72),
-        vx: (u - 0.5) * 120 + (rng() - 0.5) * 160,
-        vy: 80 + rng() * 240,
-        g: 820 + rng() * 480,
-        r: 1.5 + rng() * 3.8,
-        delay: rng() * 0.25,
-        col: crumbCols[Math.floor(rng() * crumbCols.length)],
-        alpha: 0.65 + rng() * 0.35,
+        x: geom.moundX + u * geom.moundW + (rng() - 0.5) * 28 * pScale,
+        y: geom.edgeY - (1 - v) * geom.moundH * (0.45 + arch * 0.58),
+        vx: (u - 0.5) * 120 * pScale + (rng() - 0.5) * 125 * pScale,
+        vy: (65 + rng() * 210) * pScale,
+        g: (740 + rng() * 400) * pScale,
+        r: (1.2 + rng() * 3.0) * pScale,
+        delay,
+        col: grainCols[Math.floor(rng() * grainCols.length)],
+        alpha: 0.62 + rng() * 0.36,
+        drag: 0.990,
       };
       if (progressSec > 0) {
         const eff = Math.max(0, progressSec - g.delay);
         g.x += g.vx * eff;
         g.y += g.vy * eff + 0.5 * g.g * eff * eff;
         g.vy += g.g * eff;
+        const fadeStart = H * 0.78;
+        if (g.y > fadeStart) g.alpha *= Math.max(0, 1 - (g.y - fadeStart) / (H * 0.24));
       }
-      grit.push(g);
-    }
-
-    for (let i = 0; i < 32; i++) {
-      const u = 0.07 + rng() * 0.86;
-      const d = {
-        x: u * W,
-        y: moundY + moundH * (0.35 + rng() * 0.75),
-        vx: (u - 0.5) * 85 + (rng() - 0.5) * 40,
-        vy: 90 + rng() * 140,
-        r: 52 + rng() * 110,
-        grow: 55 + rng() * 48,
-        alpha: 0.14 + rng() * 0.16,
-        col: rng() > 0.42 ? "142, 82, 46" : "98, 66, 44",
-      };
-      if (progressSec > 0) {
-        const eff = progressSec * 0.92;
-        d.x += d.vx * eff;
-        d.y += d.vy * eff;
-        d.r += d.grow * eff;
-        d.alpha *= 0.86;
-      }
-      dust.push(d);
+      grains.push(g);
     }
   }
 
   function drawCascade() {
     if (!dirtCanvas) return;
     const ctx = dirtCanvas.getContext("2d");
-    ctx.clearRect(0, 0, dirtCanvas.width, dirtCanvas.height);
+    const H = dirtCanvas.height;
+    ctx.clearRect(0, 0, dirtCanvas.width, H);
 
+    // 1. Silky warm ochre dust veil
     for (let i = 0; i < dust.length; i++) {
       const d = dust[i];
-      if (d.alpha <= 0.008) continue;
-      const grad = ctx.createRadialGradient(d.x, d.y, d.r * 0.08, d.x, d.y, d.r);
+      if (d.alpha <= 0.006) continue;
+      const grad = ctx.createRadialGradient(d.x, d.y, d.r * 0.06, d.x, d.y, d.r);
       grad.addColorStop(0, `rgba(${d.col}, ${d.alpha.toFixed(3)})`);
-      grad.addColorStop(0.52, `rgba(${d.col}, ${(d.alpha * 0.45).toFixed(3)})`);
+      grad.addColorStop(0.5, `rgba(${d.col}, ${(d.alpha * 0.42).toFixed(3)})`);
       grad.addColorStop(1, `rgba(${d.col}, 0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -408,32 +518,27 @@
       ctx.fill();
     }
 
-    for (let i = 0; i < chunks.length; i++) {
-      const ch = chunks[i];
-      if (ch.y - ch.h > dirtCanvas.height + 50 || ch.alpha <= 0.01) continue;
-      ctx.save();
-      ctx.translate(ch.x, ch.y);
-      ctx.rotate(ch.rot);
-      ctx.globalAlpha = ch.alpha;
-      ctx.beginPath();
-      ctx.moveTo(ch.clip[0][0], ch.clip[0][1]);
-      for (let j = 1; j < ch.clip.length; j++) {
-        ctx.lineTo(ch.clip[j][0], ch.clip[j][1]);
-      }
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(dirtImg, ch.sx, ch.sy, ch.sw, ch.sh, -ch.w * 0.5, -ch.h * 0.5, ch.w, ch.h);
-      ctx.restore();
-    }
-
-    for (let i = 0; i < grit.length; i++) {
-      const g = grit[i];
-      if (g.y > dirtCanvas.height + 20 || g.alpha <= 0.01) continue;
+    // 2. Soft round tumbling earth crumbs & fine soil specks
+    for (let i = 0; i < grains.length; i++) {
+      const g = grains[i];
+      if (g.y > H + 20 || g.alpha <= 0.015) continue;
       ctx.globalAlpha = g.alpha;
       ctx.fillStyle = g.col;
       ctx.beginPath();
       ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // 3. Soft-feathered 3D photo soil clods & pebbles
+    for (let i = 0; i < clods.length; i++) {
+      const c = clods[i];
+      if (!c.sprite || c.y - c.sz > H + 40 || c.alpha <= 0.015) continue;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.globalAlpha = c.alpha;
+      ctx.drawImage(c.sprite, -c.sz * 0.5, -c.sz * 0.5, c.sz, c.sz);
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
@@ -443,6 +548,8 @@
     const now = performance.now();
     const elapsed = (now - startWall) / 1000;
     const dt = Math.min(0.032, (now - prevWall) / 1000);
+    const H = dirtCanvas.height;
+    const fadeStart = H * 0.72;
     let alive = false;
 
     for (let i = 0; i < dust.length; i++) {
@@ -450,27 +557,33 @@
       d.x += d.vx * dt;
       d.y += d.vy * dt;
       d.r += d.grow * dt;
-      d.alpha = Math.max(0, d.alpha - dt * 0.14);
-      if (d.alpha > 0.01) alive = true;
+      d.alpha = Math.max(0, d.alpha - dt * 0.13);
+      if (d.alpha > 0.008) alive = true;
     }
-    for (let i = 0; i < chunks.length; i++) {
-      const ch = chunks[i];
-      if (elapsed > ch.delay) {
-        ch.x += ch.vx * dt;
-        ch.vy += ch.g * dt;
-        ch.y += ch.vy * dt;
-        ch.rot += ch.vr * dt;
-      }
-      if (ch.y - ch.h < dirtCanvas.height + 40) alive = true;
-    }
-    for (let i = 0; i < grit.length; i++) {
-      const g = grit[i];
+
+    for (let i = 0; i < grains.length; i++) {
+      const g = grains[i];
       if (elapsed > g.delay) {
+        g.vx *= g.drag;
         g.x += g.vx * dt;
         g.vy += g.g * dt;
         g.y += g.vy * dt;
+        if (g.y > fadeStart) g.alpha = Math.max(0, g.alpha - dt * 2.4);
       }
-      if (g.y < dirtCanvas.height + 20) alive = true;
+      if (g.y < H + 20 && g.alpha > 0.015) alive = true;
+    }
+
+    for (let i = 0; i < clods.length; i++) {
+      const c = clods[i];
+      if (elapsed > c.delay) {
+        c.vx *= c.drag;
+        c.x += c.vx * dt;
+        c.vy += c.g * dt;
+        c.y += c.vy * dt;
+        c.rot += c.vr * dt;
+        if (c.y > fadeStart) c.alpha = Math.max(0, c.alpha - dt * 2.2);
+      }
+      if (c.y - c.sz < H + 40 && c.alpha > 0.015) alive = true;
     }
 
     drawCascade();
@@ -482,15 +595,14 @@
     }
   }
 
-  function clearBladeAnim() {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    if (timerId) { clearTimeout(timerId); timerId = null; }
-  }
-
   function setBladeState(mode) {
     if (!bladeStage || !dirtCanvas) return;
     clearBladeAnim();
+    isIntroRunning = false;
+    isScrollPeeking = false;
+    syncCanvasSize();
     const ctx = dirtCanvas.getContext("2d");
+
     if (mode === "dirt") {
       ctx.clearRect(0, 0, dirtCanvas.width, dirtCanvas.height);
       bladeStage.className = "blade-stage is-reset-instant is-dirt";
@@ -501,11 +613,17 @@
       void bladeStage.offsetWidth;
       bladeStage.classList.remove("is-reset-instant");
       const go = () => {
-        spawnPhotoDirtCascade(91827, 0.34);
+        syncCanvasSize();
+        spawnPrettyDirtCascade(91827, 0.34, false);
         drawCascade();
       };
       if (dirtImg && dirtImg.complete && dirtImg.naturalWidth) go();
       else if (dirtImg) dirtImg.addEventListener("load", go, { once: true });
+    } else if (mode === "scrollpeek") {
+      ctx.clearRect(0, 0, dirtCanvas.width, dirtCanvas.height);
+      bladeStage.className = "blade-stage is-reset-instant is-scroll-peek";
+      void bladeStage.offsetWidth;
+      bladeStage.classList.remove("is-reset-instant");
     } else if (mode === "lifted") {
       ctx.clearRect(0, 0, dirtCanvas.width, dirtCanvas.height);
       bladeStage.className = "blade-stage is-reset-instant";
@@ -519,23 +637,97 @@
       triggerHeroReveal();
       return;
     }
-    setBladeState("dirt");
+    clearBladeAnim();
+    isIntroRunning = true;
+    isScrollPeeking = false;
+    syncCanvasSize();
+    const ctx = dirtCanvas.getContext("2d");
+    ctx.clearRect(0, 0, dirtCanvas.width, dirtCanvas.height);
+    bladeStage.className = "blade-stage is-reset-instant is-dirt";
+    void bladeStage.offsetWidth;
+    bladeStage.classList.remove("is-reset-instant");
     triggerHeroReveal();
-    timerId = setTimeout(() => {
-      const go = () => {
-        spawnPhotoDirtCascade(Date.now(), 0);
-        bladeStage.classList.remove("is-dirt");
-        bladeStage.classList.add("is-animating-drop");
-        const t0 = performance.now();
-        animateCascade(t0, t0);
-        timerId = setTimeout(() => {
-          bladeStage.classList.remove("is-animating-drop");
-        }, 1620);
-      };
-      if (dirtImg && dirtImg.complete && dirtImg.naturalWidth) go();
-      else if (dirtImg) dirtImg.addEventListener("load", go, { once: true });
-    }, 520);
+
+    // Stage 1 (360ms): Hydraulic jiggle shakes initial loose crumbs & dust free
+    timers.push(setTimeout(() => {
+      bladeStage.classList.add("is-jiggling");
+      clods = [];
+      grains = [];
+      dust = [];
+      spawnJiggleTrickle();
+      const jt0 = performance.now();
+      animateCascade(jt0, jt0);
+
+      // Stage 2 (840ms): Full prettier dirt cascade releases as blade lifts smoothly up
+      timers.push(setTimeout(() => {
+        const go = () => {
+          spawnPrettyDirtCascade(Date.now(), 0, true);
+          bladeStage.classList.remove("is-dirt", "is-jiggling");
+          bladeStage.classList.add("is-animating-drop");
+          if (!rafId) {
+            const t0 = performance.now();
+            animateCascade(t0, t0);
+          }
+          timers.push(setTimeout(() => {
+            bladeStage.classList.remove("is-animating-drop");
+            isIntroRunning = false;
+            scrollCooldownUntil = performance.now() + 700;
+          }, 1520));
+        };
+        if (dirtImg && dirtImg.complete && dirtImg.naturalWidth) go();
+        else if (dirtImg) dirtImg.addEventListener("load", go, { once: true });
+      }, 480));
+    }, 360));
   }
+
+  // Scroll-up blade motion: scrolling DOWN does nothing; scrolling UP drops blade down then lifts back up
+  let lastScrollY = window.scrollY || 0;
+  let upAccum = 0;
+
+  function triggerScrollBladeCycle() {
+    if (!bladeStage || isIntroRunning || isScrollPeeking) return;
+    const now = performance.now();
+    if (now < scrollCooldownUntil) return;
+    isScrollPeeking = true;
+    bladeStage.classList.remove("is-scroll-return");
+    bladeStage.classList.add("is-scroll-peek");
+
+    timers.push(setTimeout(() => {
+      bladeStage.classList.remove("is-scroll-peek");
+      bladeStage.classList.add("is-scroll-return");
+      timers.push(setTimeout(() => {
+        bladeStage.classList.remove("is-scroll-return");
+        isScrollPeeking = false;
+        scrollCooldownUntil = performance.now() + 950;
+      }, 780));
+    }, 440));
+  }
+
+  window.addEventListener("scroll", () => {
+    const currentY = window.scrollY || 0;
+    const delta = currentY - lastScrollY;
+    lastScrollY = currentY;
+    if (isIntroRunning) return;
+    if (delta > 0) {
+      // Scrolling down: reset accumulator, do nothing
+      upAccum = 0;
+    } else if (delta < 0 && currentY > 12) {
+      // Scrolling up: drop blade down briefly then lift back up
+      upAccum += Math.abs(delta);
+      if (upAccum >= 22) {
+        upAccum = 0;
+        triggerScrollBladeCycle();
+      }
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    const prevW = dirtCanvas ? dirtCanvas.width : 0;
+    const { W } = syncCanvasSize();
+    if (W !== prevW && (clods.length || grains.length || dust.length)) {
+      drawCascade();
+    }
+  });
 
   if (replayBtn) {
     replayBtn.addEventListener("click", runBladeSequence);
@@ -543,7 +735,7 @@
 
   const params = new URLSearchParams(window.location.search);
   const forcedState = params.get("state");
-  if (forcedState === "dirt" || forcedState === "falling" || forcedState === "lifted") {
+  if (forcedState === "dirt" || forcedState === "falling" || forcedState === "lifted" || forcedState === "scrollpeek") {
     setBladeState(forcedState);
     if (heroSection) heroSection.classList.add("is-revealed");
   } else {

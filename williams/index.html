@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Williams Equipment Engineering — Website Mockup" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:title" content="Williams Equipment Engineering | Toowoomba Mining &amp; Heavy Equipment Mockup" />
-  <meta property="og:description" content="30-minute interactive redesign mockup with 3 live visual themes and a Mine-Spec Fit-Out Quote Builder (expires 3 Jan 2027)." />
+  <meta property="og:description" content="30-minute interactive redesign mockup (3 people) with 3 live visual themes and a Mine-Spec Fit-Out Quote Builder (expires 3 Jan 2027)." />
   <meta property="og:url" content="https://shentharo.github.io/toowoomba-mining-previews/williams/" />
   <meta property="og:image" content="https://shentharo.github.io/toowoomba-mining-previews/williams/og-preview.jpg" />
   <meta property="og:image:secure_url" content="https://shentharo.github.io/toowoomba-mining-previews/williams/og-preview.jpg" />
@@ -46,19 +46,19 @@
           <span class="preview-label">Preview Theme</span>
           <div class="theme-pills" role="tablist" aria-label="Visual themes">
             <button class="theme-btn is-active" type="button" role="tab" aria-selected="true" data-theme-set="forge">
-              <span class="swatch swatch-forge" aria-hidden="true"></span>Forge Dark Steel
+              <span class="swatch swatch-forge" aria-hidden="true"></span><span><span class="theme-prefix">Forge </span>Dark Steel</span>
             </button>
             <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="quarry">
-              <span class="swatch swatch-quarry" aria-hidden="true"></span>High-Vis Quarry Light
+              <span class="swatch swatch-quarry" aria-hidden="true"></span><span><span class="theme-prefix">High-Vis </span>Quarry Light</span>
             </button>
             <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="navy">
-              <span class="swatch swatch-navy" aria-hidden="true"></span>Executive Precision Navy
+              <span class="swatch swatch-navy" aria-hidden="true"></span><span><span class="theme-prefix">Executive </span>Precision Navy</span>
             </button>
           </div>
         </div>
 
-        <div class="ups-brand-chip" title="30-minute website mockup by Urban Print Studio Melbourne — link expires 3 Jan 2027">
-          <span class="ups-pill-label">30-Min Mockup · Expires 3 Jan 2027</span>
+        <div class="ups-brand-chip" title="30-minute website mockup (3 people) by Urban Print Studio Melbourne — link expires 3 Jan 2027">
+          <span class="ups-pill-label">30-Min Mockup · 3 People<span class="ups-pill-expiry"> · Expires 3 Jan 2027</span></span>
           <img class="ups-logo" src="./assets/logo.png" alt="Urban Print Studio Melbourne" />
         </div>
       </div>
@@ -74,10 +74,13 @@
           <img class="dirt-mound-img" src="./assets/blade-dirt.webp" alt="" />
         </div>
 
-        <img class="blade-img" src="./assets/dozer-blade.webp" alt="" aria-hidden="true" />
+        <picture class="blade-picture">
+          <source media="(max-width: 780px)" srcset="./assets/dozer-blade-mobile.webp" />
+          <img class="blade-img" src="./assets/dozer-blade.webp" alt="" aria-hidden="true" />
+        </picture>
 
         <nav class="cutting-edge-nav" aria-label="Primary navigation">
-          <!-- Transparent click hotspots mapped precisely over the 6 photographed bolted matte-black steel plates -->
+          <!-- Transparent click hotspots mapped precisely over the photographed bolted matte-black steel plates -->
           <a href="#top" class="blade-hotspot hs-williams" aria-label="Williams Equipment Engineering Home" title="Williams Equipment Engineering — Home"></a>
           <a href="#capabilities" class="blade-hotspot hs-capabilities" aria-label="Capabilities" title="Capabilities"></a>
           <a href="#access-systems" class="blade-hotspot hs-access" aria-label="Access Systems" title="Access Systems"></a>
@@ -85,9 +88,7 @@
           <a href="#configurator" class="blade-hotspot hs-fitout" aria-label="Fit-Out Builder" title="Fit-Out Builder"></a>
           <a href="#configurator" class="blade-hotspot hs-quote" aria-label="Request Spec Quote" title="Request Spec Quote"></a>
 
-          <button class="mobile-blade-btn" type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-            Menu
-          </button>
+          <button class="mobile-blade-btn" type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false"></button>
         </nav>
       </div>
 

@@ -264,14 +264,16 @@ a { color: inherit; }
 }
 
 .blade-rig {
+  --blade-lift-y: -84.6%;
+  --blade-peek-y: -36%;
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   aspect-ratio: 1269 / 546;
   /* Keeps all 6 bolted black steel plates + top hex bolts cleanly visible along top of the A4 sheet */
-  transform: translate3d(0, -84.6%, 0);
-  transition: transform 1550ms cubic-bezier(0.22, 0.86, 0.24, 1);
+  transform: translate3d(0, var(--blade-lift-y), 0);
+  transition: transform 1450ms cubic-bezier(0.22, 0.86, 0.24, 1);
   will-change: transform;
   z-index: 10;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
@@ -284,10 +286,53 @@ a { color: inherit; }
 .blade-stage.is-falling .blade-rig {
   transform: translate3d(0, -34%, 0);
 }
+/* Hydraulic blade jiggle before releasing dirt */
+.blade-stage.is-jiggling .blade-rig {
+  animation: bladeJiggle 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.blade-stage.is-jiggling .dirt-mound-wrap {
+  animation: dirtShake 480ms ease-in-out both;
+}
+/* Scroll-up trigger: drops clean blade down partway then returns smoothly */
+.blade-stage.is-scroll-peek .blade-rig {
+  transform: translate3d(0, var(--blade-peek-y), 0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.blade-stage.is-scroll-return .blade-rig {
+  transform: translate3d(0, var(--blade-lift-y), 0);
+  transition: transform 760ms cubic-bezier(0.22, 0.86, 0.24, 1);
+}
+
+@keyframes bladeJiggle {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  16%  { transform: translate3d(0, 6px, 0) rotate(-0.42deg); }
+  34%  { transform: translate3d(0, -11px, 0) rotate(0.46deg); }
+  52%  { transform: translate3d(0, 7px, 0) rotate(-0.32deg); }
+  70%  { transform: translate3d(0, -8px, 0) rotate(0.24deg); }
+  86%  { transform: translate3d(0, 3px, 0) rotate(-0.12deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes dirtShake {
+  0%   { transform: translate3d(0, 0, 0) scaleY(1.16); }
+  20%  { transform: translate3d(-2px, 5px, 0) scaleY(1.13); }
+  40%  { transform: translate3d(3px, -4px, 0) scaleY(1.19); }
+  60%  { transform: translate3d(-2px, 6px, 0) scaleY(1.12); }
+  80%  { transform: translate3d(2px, -2px, 0) scaleY(1.17); }
+  100% { transform: translate3d(0, 2px, 0) scaleY(1.15); }
+}
+
 .blade-stage.is-reset-instant .blade-rig,
 .blade-stage.is-reset-instant .dirt-mound-wrap,
 .blade-stage.is-reset-instant .blade-intro-dim {
   transition: none !important;
+  animation: none !important;
+}
+
+.blade-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .blade-img {
@@ -307,9 +352,10 @@ a { color: inherit; }
   z-index: 12;
   transform-origin: center bottom;
   opacity: 0;
+  clip-path: inset(0 0 0 0);
   pointer-events: none;
   filter: drop-shadow(0 8px 12px rgba(24, 11, 4, 0.72));
-  transition: opacity 160ms ease;
+  transition: clip-path 320ms ease-in, opacity 240ms ease;
 }
 .dirt-mound-wrap::after {
   content: "";
@@ -331,8 +377,11 @@ a { color: inherit; }
   opacity: 1;
   transform: translate3d(0, 0, 0) scaleY(1.16);
 }
-.blade-stage.is-falling .dirt-mound-wrap,
 .blade-stage.is-animating-drop .dirt-mound-wrap {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+.blade-stage.is-falling .dirt-mound-wrap {
   opacity: 0;
 }
 
@@ -384,21 +433,30 @@ a { color: inherit; }
 .mobile-blade-btn {
   display: none;
   position: absolute;
-  right: 2.4%;
+  left: 61.5%;
+  width: 26.1%;
   top: 85.4%;
-  height: 11.8%;
-  padding: 0 12px;
+  height: 12.2%;
   pointer-events: auto;
-  background: rgba(12, 14, 17, 0.9);
-  color: #f3f5f8;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  border: none;
   border-radius: 2px;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+.mobile-blade-btn:hover,
+.mobile-blade-btn:active {
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 85%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26);
+}
+.mobile-blade-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .mobile-drawer {
@@ -1288,17 +1346,104 @@ a.contact-row:hover { border-color: var(--accent); }
 }
 
 @media (max-width: 780px) {
-  .a4-shell { width: 100%; border-left: none; border-right: none; box-shadow: none; }
+  .a4-shell {
+    width: 100%;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+    overflow-x: clip;
+  }
+
+  /* Sleek 2-row phone preview bar: Row 1 = 30-Min Mockup · 3 People + logo, Row 2 = 3 pills on 1 line */
+  .container { width: min(100% - 24px, 1060px); }
+  .preview-bar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 8px 0;
+  }
+  .ups-brand-chip {
+    order: -1;
+    width: 100%;
+    justify-content: space-between;
+    padding: 5px 10px;
+  }
+  .ups-pill-label {
+    display: inline;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .ups-pill-expiry { display: none; }
+  .ups-logo { height: 17px; }
+  .preview-label { display: none; }
+  .theme-group { width: 100%; }
+  .theme-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .theme-prefix { display: none; }
+  .theme-btn {
+    padding: 7px 6px;
+    font-size: 11px;
+    gap: 5px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .swatch { width: 7px; height: 7px; flex-shrink: 0; }
+
+  /* Dedicated 2-plate mobile blade scaled smoothly so WILLIAMS + MENU fill the full phone width */
+  .blade-rig {
+    --blade-lift-y: -84.0%;
+    --blade-peek-y: -38%;
+    left: -14%;
+    width: 128%;
+    aspect-ratio: 1269 / 547;
+  }
   .hs-capabilities, .hs-access, .hs-fab, .hs-fitout, .hs-quote { display: none; }
-  .mobile-blade-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .container { width: min(100% - 28px, 1060px); }
-  .preview-bar-inner { gap: 8px; }
-  .preview-label, .ups-pill-label { display: none; }
-  .theme-btn { padding: 6px 9px; font-size: 11px; }
-  .ups-logo { height: 18px; }
-  .hero { padding-top: calc(100vw * 0.0665); }
-  .hero-band { padding: 20px 0 24px; }
-  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hs-williams {
+    left: 11.4%;
+    width: 36.8%;
+    top: 85.4%;
+    height: 12.2%;
+  }
+  .mobile-blade-btn { display: block; }
+  .mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(128vw * 0.0685);
+    background: rgba(11, 13, 17, 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.72);
+  }
+  html[data-theme="quarry"] .mobile-drawer {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  /* Clear the taller zoomed mobile blade cutting edge cleanly */
+  .hero { padding-top: calc(128vw * 0.0685); }
+  .hero-band { padding: 14px 0 20px; }
+  .hero-top-row { gap: 8px; margin-bottom: 10px; }
+  .hero-kicker {
+    font-size: 9.8px;
+    padding: 5px 10px;
+    letter-spacing: 0.04em;
+  }
+  .hero-motion-btn {
+    padding: 5px 10px;
+    font-size: 9.8px;
+  }
+  .hero h1 { font-size: clamp(28px, 7.6vw, 38px); line-height: 0.98; }
+  .hero-lead { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+  .hero-ctas { gap: 9px; margin-bottom: 16px; }
+  .hero-ctas .btn { flex: 1 1 100%; padding: 12px 16px; font-size: 14px; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 14px; }
+  .metric-val { font-size: 21px; }
+  .metric-label { font-size: 11px; }
+
+  .compliance-inner { justify-content: center; gap: 8px 14px; padding: 11px 0; font-size: 14px; }
   .cap-grid, .module-grid { grid-template-columns: 1fr; }
-  .section { padding: 58px 0; }
+  .section { padding: 44px 0; }
 }

@@ -10,17 +10,17 @@ html[data-theme="forge"] {
   --surface: #111419;
   --surface-hover: #171b22;
   --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 107, 0, 0.62);
+  --border-strong: rgba(232, 97, 23, 0.55);
   --text: #f3f5f8;
   --text-muted: #9aa5b5;
-  --accent: #ff6b00;
-  --accent-hover: #ff8524;
+  --accent: #e86117;
+  --accent-hover: #f2742b;
   --accent-ink: #060709;
-  --accent-soft: rgba(255, 107, 0, 0.15);
+  --accent-soft: rgba(232, 97, 23, 0.14);
   --hero-grad: linear-gradient(95deg, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.80) 50%, rgba(6, 7, 9, 0.34) 100%);
   --header-bg: rgba(6, 7, 9, 0.92);
   --shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
-  --compliance-bg: #ff6b00;
+  --compliance-bg: #e86117;
   --compliance-ink: #060709;
   --hero-text: #f3f5f8;
   --hero-muted: #b4becc;
@@ -199,7 +199,7 @@ a { color: inherit; }
   border-radius: 50%;
   border: 1px solid rgba(0, 0, 0, 0.25);
 }
-.swatch-forge { background: #ff6b00; }
+.swatch-forge { background: #e86117; }
 .swatch-quarry { background: #f4f5f2; box-shadow: inset 0 0 0 2px #d97706; }
 .swatch-navy { background: #38bdf8; }
 
@@ -546,7 +546,7 @@ a { color: inherit; }
 .hero-photo-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #050608;
 }
@@ -557,7 +557,7 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 35%;
 }
 
 .hero-band {

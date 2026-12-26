@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C&amp;C Machining &amp; Engineering — CNC Toolchanger &amp; Gantry Header Concepts</title>
+  <meta name="description" content="Interactive 3-concept CNC automatic toolchanger and moving gantry navigation showcase for C&amp;C Machining &amp; Engineering, Toowoomba QLD.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090d'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%231d6fe8' stroke-width='2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='11' fill='%23dce4ef'%3EC%26amp;C%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-concept="a">
+  <!-- SHARED METALLIC TOOL SVG GRADIENTS (Single master defs — zero duplicate IDs) -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="cc-st-body" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#4d5a6d"/>
+        <stop offset="35%" stop-color="#e2e9f2"/>
+        <stop offset="68%" stop-color="#8393a8"/>
+        <stop offset="100%" stop-color="#2c3544"/>
+      </linearGradient>
+      <linearGradient id="cc-st-dark" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#1a212d"/>
+        <stop offset="42%" stop-color="#607085"/>
+        <stop offset="100%" stop-color="#141922"/>
+      </linearGradient>
+      <linearGradient id="cc-carbide-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f5cf86"/>
+        <stop offset="55%" stop-color="#ca8f33"/>
+        <stop offset="100%" stop-color="#7c5012"/>
+      </linearGradient>
+      <linearGradient id="cc-copper-nozzle" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7c3e26"/>
+        <stop offset="38%" stop-color="#e89e76"/>
+        <stop offset="72%" stop-color="#b2613a"/>
+        <stop offset="100%" stop-color="#5c2b18"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- TOP CONCEPT PICKER & DEMO CONTROL BAR -->
+  <div class="picker-bar" role="region" aria-label="CNC Header Concept Picker">
+    <div class="picker-bar__inner">
+      <div class="picker-bar__meta">
+        <span class="picker-dot" aria-hidden="true"></span>
+        <span class="picker-bar__label">CHOOSE CNC CONCEPT</span>
+        <span class="picker-bar__sub">Staged Preview · Expires 15 Jan 2027</span>
+      </div>
+
+      <div class="concept-switcher" role="tablist" aria-label="Select CNC Header Concept">
+        <button type="button" class="concept-tab is-active" role="tab" aria-selected="true" data-concept="a" id="tab-concept-a">
+          <span class="concept-tab__code">CONCEPT A</span>
+          <span class="concept-tab__name">Linear Billet ATC</span>
+        </button>
+        <button type="button" class="concept-tab" role="tab" aria-selected="false" data-concept="b" id="tab-concept-b">
+          <span class="concept-tab__code">CONCEPT B</span>
+          <span class="concept-tab__name">Twin-Arm Swing-Arm</span>
+        </button>
+        <button type="button" class="concept-tab" role="tab" aria-selected="false" data-concept="c" id="tab-concept-c">
+          <span class="concept-tab__code">CONCEPT C</span>
+          <span class="concept-tab__name">5t Boring Mill Bridge</span>
+        </button>
+      </div>
+
+      <div class="picker-bar__actions">
+        <button type="button" class="demo-btn" id="autoDemoBtn" aria-pressed="false">
+          <span class="demo-btn__icon" aria-hidden="true">▶</span>
+          <span class="demo-btn__text">Play Full Auto-Demo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN A4-PROPORTIONED SHOWCASE SHELL -->
+  <main class="page-shell">
+
+    <!-- LIVE INTERACTIVE CNC TOOLCHANGER & MOVING GANTRY HEADER -->
+    <section class="cnc-stage" aria-label="Live Interactive CNC Toolchanger Navigation">
+      <header class="cnc-header cnc-header--a" id="cncHeader" data-concept="a" data-active-tool="cnc" data-phase="idle">
+        <!-- Concept C Top Bolted Flange Strip & Concept Framing Accents -->
+        <div class="cnc-flange-bolts" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <em class="cnc-bridge-plate">C&amp;C 5T FLOOR-TYPE BORING MILL BRIDGE · X-STROKE 1250MM</em>
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Top Brand + Spindle Telemetry + Live DRO Strip -->
+        <div class="cnc-topbar">
+          <div class="cnc-brand">
+            <a href="#division-preview" class="cnc-brand__link" aria-label="C&amp;C Machining &amp; Engineering">
+              <img src="./art/cc-logo-upgraded.webp" alt="C&amp;C Machining &amp; Engineering" class="cnc-brand__logo" id="headerBrandLogo" width="110" height="44">
+            </a>
+            <div class="cnc-brand__tag">
+              <span class="cnc-brand__est">EST. 1982 · TOOWOOMBA QLD</span>
+              <span class="cnc-brand__concept-pill" id="conceptModePill">LINEAR BILLET OVERHEAD ATC</span>
+            </div>
+          </div>
+
+          <!-- Live CNC DRO & G-Code Controller Console -->
+          <div class="dro-console" id="droConsole" aria-live="polite">
+            <div class="dro-axes">
+              <div class="dro-readout">
+                <span class="dro-readout__axis">X</span>
+                <span class="dro-readout__val" id="droX">0112.000</span>
+                <span class="dro-readout__unit">mm</span>
+              </div>
+              <div class="dro-readout">
+                <span class="dro-readout__axis">Z</span>
+                <span class="dro-readout__val" id="droZ">000.000</span>
+                <span class="dro-readout__unit">mm</span>
+              </div>
+              <div class="dro-readout dro-readout--rpm">
+                <span class="dro-readout__axis">S</span>
+                <span class="dro-readout__val" id="droRpm">3200</span>
+                <span class="dro-readout__unit" id="droRpmUnit">RPM</span>
+              </div>
+              <div class="dro-readout dro-readout--arm" id="droArmWrap">
+                <span class="dro-readout__axis">ARM</span>
+                <span class="dro-readout__val" id="droArm">-18°</span>
+              </div>
+            </div>
+            <div class="dro-status-row">
+              <span class="dro-led is-locked" id="spindleLed" aria-hidden="true"></span>
+              <span class="dro-gcode" id="droGcode">G00 X0112.000 · M06 T01 · SPINDLE LOCKED</span>
+            </div>
+          </div>
+
+          <div class="cnc-quick-contact">
+            <span class="cnc-lock-badge" id="spindleLockBadge">T01 · FACE MILL · CLAMPED · 3200 RPM</span>
+            <a href="tel:0746332344" class="cnc-phone-link">07 46 332 344</a>
+          </div>
+        </div>
+
+        <!-- OVERHEAD GANTRY RAIL & MOVING SPINDLE CARRIAGE BAY -->
+        <div class="gantry-bay" id="gantryBay">
+          <!-- Precision Linear Guide Rails & Concept C Rotating Ballscrew -->
+          <div class="rail-assembly" aria-hidden="true">
+            <div class="rail-beam-top"></div>
+            <div class="rail-guide rail-guide--upper"></div>
+            <div class="rail-ballscrew" id="railBallscrew">
+              <div class="rail-ballscrew__threads"></div>
+            </div>
+            <div class="rail-guide rail-guide--lower"></div>
+            <div class="rail-scale-ticks" id="railScaleTicks"></div>
+          </div>
+
+          <!-- MOVING GANTRY CARRIAGE (Translates smoothly along X-axis!) -->
+          <div class="gantry-carriage" id="gantryCarriage" data-x-px="0" data-x-mm="112.000" data-phase="idle" data-tool="cnc">
+            <!-- Top X-Rail Saddle Telemetry Plate -->
+            <div class="carriage-saddle">
+              <span class="carriage-plate">X-AXIS</span>
+              <span class="carriage-badge" id="carriageToolCode">T01</span>
+              <span class="carriage-led" id="carriageLed"></span>
+            </div>
+
+            <!-- Concept B Dedicated Articulated 180-Degree Twin-Arm Dual-Gripper ATC -->
+            <div class="swing-arm-rig" id="swingArmRig" data-arm-angle="-18" aria-hidden="true">
+              <div class="swing-arm-mount">
+                <span class="swing-arm-pivot-bolt"></span>
+              </div>
+              <div class="swing-arm-bar" id="swingArmBar">
+                <div class="swing-gripper swing-gripper--a">
+                  <span class="swing-jaw"></span>
+                  <div class="swing-arm-slot" id="swingGripperSlotA"></div>
+                </div>
+                <div class="swing-arm-hub"></div>
+                <div class="swing-gripper swing-gripper--b">
+                  <span class="swing-jaw"></span>
+                  <div class="swing-arm-slot" id="swingGripperSlotB"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Z-Axis Photorealistic Spindle Headstock & Active Loaded Tool -->
+            <div class="spindle-quill" id="spindleQuill" data-z-mm="0.000">
+              <div class="carriage-sprite-wrap">
+                <img src="./art/gantry-carriage.webp" alt="" class="carriage-sprite" width="58" height="116" draggable="false">
+                <span class="carriage-coolant-glow"></span>
+                <span class="spindle-clamp-ring" id="spindleClampRing"></span>
+              </div>
+              <div class="spindle-tool-mount" id="spindleToolMount" aria-hidden="true">
+                <!-- Active tool SVG is dynamically mounted here! -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 INTERACTIVE TOOL MAGAZINE POCKETS / NAVIGATION BAR -->
+        <nav class="tool-magazine" id="toolMagazine" aria-label="C&amp;C Machining Categories">
+          <!-- Pockets rendered and bound by app.js for crisp SVG consistency -->
+        </nav>
+
+        <!-- Bottom Sequence Telemetry Strip -->
+        <div class="cnc-footer-strip">
+          <div class="sequence-steps" id="sequenceSteps" aria-label="Toolchange Mechanical Sequence">
+            <span class="seq-step" data-step="unload">01 UNCLAMP OLD</span>
+            <span class="seq-sep" aria-hidden="true">›</span>
+            <span class="seq-step" data-step="rapid">02 RAPID X-TRAVERSE</span>
+            <span class="seq-sep" aria-hidden="true">›</span>
+            <span class="seq-step" data-step="load">03 CLAMP NEW TOOL</span>
+            <span class="seq-sep" aria-hidden="true">›</span>
+            <span class="seq-step is-active" data-step="locked">04 SPINDLE LOCKED</span>
+          </div>
+          <p class="cnc-hint" id="cncHint">Click any tool pocket above to move the gantry and execute a live M06 tool change.</p>
+        </div>
+      </header>
+    </section>
+
+    <!-- LIVE DIVISION PREVIEW HERO (Responds dynamically when gantry loads each tool) -->
+    <section class="division-preview" id="division-preview" aria-live="polite">
+      <div class="division-card">
+        <div class="division-card__content">
+          <div class="division-meta-row">
+            <span class="division-tool-tag" id="divToolTag">T01 · Ø80 FACE MILL LOADED</span>
+            <span class="division-eyebrow" id="divEyebrow">WILSONTON CNC CELL · MULTI-AXIS</span>
+          </div>
+          <h1 class="division-title" id="divTitle">Precision Multi-Axis CNC Turning &amp; Milling</h1>
+          <p class="division-desc" id="divDesc">High-repeatability bar-fed CNC turning and multi-axis milling for Australian mining, earthmoving, defence and aerospace operators — engineered under one roof in Toowoomba since 1982.</p>
+
+          <ul class="division-specs" id="divSpecs">
+            <!-- Populated dynamically per category -->
+          </ul>
+
+          <div class="division-cta-row">
+            <button type="button" class="btn-primary" id="divPrimaryCta">Load Touch Probe (Submit CAD)</button>
+            <a href="#concept-gallery" class="btn-secondary">Compare Photorealistic Boards ↓</a>
+          </div>
+        </div>
+
+        <div class="division-card__visual">
+          <div class="viewport-frame">
+            <div class="viewport-hud viewport-hud--tl">
+              <span class="viewport-hud__dot"></span>
+              <span id="viewportCamLabel">BAY 01 · MULTI-AXIS CNC</span>
+            </div>
+            <div class="viewport-hud viewport-hud--tr" id="viewportToolHud">BT50 · T01</div>
+            <img src="./research/photos/05-billet-cnc-aluminium.jpg" alt="Defence and aerospace precision CNC-milled billet aluminium parts at C&amp;C Machining" class="viewport-img" id="divPhoto">
+            <div class="viewport-caption" id="divPhotoCaption">Defence &amp; aerospace billet aluminium CNC batch — Wilsonton, Toowoomba QLD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPGRADED METALLIC BRAND IDENTITY SHOWCASE -->
+    <section class="brand-upgrade-section" aria-label="Upgraded C&amp;C Metallic Logo">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">BRAND IDENTITY ELEVATION</span>
+          <h2 class="section-title">Upgraded Billet-Steel &amp; Cobalt Echidna Emblem</h2>
+        </div>
+        <p class="section-subtitle">Preserves C&amp;C's recognizable 1982 cobalt Echidna silhouette (tying directly into Echidna Gear Pumps) while upgrading finish quality into CNC-milled 316 billet stainless &amp; anodized cobalt for dark industrial UI.</p>
+      </div>
+
+      <div class="brand-showcase-grid">
+        <div class="brand-plate brand-plate--upgraded">
+          <div class="brand-plate__header">
+            <span class="plate-badge plate-badge--cobalt">PROPOSED HEADER EMBLEM</span>
+            <button type="button" class="zoom-trigger" data-lightbox-src="./art/cc-logo-upgraded.webp" data-lightbox-title="Upgraded C&amp;C Metallic Billet Logo">Inspect Full Res ⤢</button>
+          </div>
+          <div class="brand-plate__canvas">
+            <img src="./art/cc-logo-upgraded.webp" alt="Upgraded brushed billet stainless steel and cobalt blue C&amp;C Machining Engineering logo" class="brand-plate__img" id="upgradedLogoCardImg">
+          </div>
+          <div class="brand-plate__footer">
+            <span>Brushed 316 billet steel · Cobalt #1D6FE8 · Solid anodized plate</span>
+            <span>2 Orford Court, Wilsonton QLD 4350</span>
+          </div>
+        </div>
+
+        <div class="brand-plate brand-plate--specs">
+          <span class="plate-badge">COMPANY FOUNDATION &amp; PALETTE</span>
+          <h3 class="brand-specs-heading">C&amp;C Machining &amp; Engineering</h3>
+          <p class="brand-specs-copy">Family-owned since 1982 (originally Tasweld Engineering, renamed July 2008). Operating 8 industrial CNC machines in Wilsonton — including a flagship Doosan DB 130 floor-type boring mill (5t line boring / 8t bed capacity) and Okuma CNCs — serving ADF, Monadelphous, Bradken, CS Energy &amp; RME.</p>
+
+          <div class="swatch-row" aria-label="Industrial Color Palette">
+            <div class="swatch"><span class="swatch__chip" style="background:#07090d"></span><span class="swatch__meta"><strong>Obsidian Bay</strong>#07090D</span></div>
+            <div class="swatch"><span class="swatch__chip" style="background:#1c2432"></span><span class="swatch__meta"><strong>Gunmetal</strong>#1C2432</span></div>
+            <div class="swatch"><span class="swatch__chip" style="background:#a7b4c4"></span><span class="swatch__meta"><strong>Billet Steel</strong>#A7B4C4</span></div>
+            <div class="swatch"><span class="swatch__chip" style="background:#1d6fe8"></span><span class="swatch__meta"><strong>C&amp;C Cobalt</strong>#1D6FE8</span></div>
+          </div>
+
+          <div class="original-logo-ref" id="originalLogoRef">
+            <span class="original-logo-ref__label">Original Live Site Logo (Echidna Emblem):</span>
+            <img src="./research/photos/cc-logo-original.png" alt="Original C&amp;C Machining Engineering logo" id="originalLogoImg" class="original-logo-ref__img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOREALISTIC VISUAL CONCEPT GALLERY (ALL 3 BOARDS SIDE-BY-SIDE) -->
+    <section class="concept-gallery" id="concept-gallery" aria-label="Photorealistic Visual Concept Boards">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">PHOTOREALISTIC ART DIRECTION BOARDS</span>
+          <h2 class="section-title">Compare All 3 CNC Header Concepts</h2>
+        </div>
+        <p class="section-subtitle">Inspect each photorealistic header render alongside its engineering tradeoffs, then click <strong>Test Live Above</strong> to run its mechanical toolchange sequence in the working gantry simulator.</p>
+      </div>
+
+      <div class="boards-grid">
+        <!-- CONCEPT A BOARD -->
+        <article class="board-card is-selected" data-board-concept="a">
+          <div class="board-card__media">
+            <img src="./art/concept-a-linear-atc.webp" alt="Concept A: Linear Billet-Steel Overhead Tool Magazine and Precision X-Axis Gantry Carriage" class="board-card__img">
+            <button type="button" class="board-zoom-btn" data-lightbox-src="./art/concept-a-linear-atc.webp" data-lightbox-title="Concept A — Linear Billet-Steel Overhead ATC">Expand ⤢</button>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__head">
+              <span class="board-card__tag">CONCEPT A</span>
+              <h3>Linear Billet Overhead ATC</h3>
+              <span class="board-card__mech">Direct Z-Quill Vertical Pickup</span>
+            </div>
+            <p class="board-card__summary">Sleek brushed-steel linear guide rail across a clean dark anodized enclosure. The spindle carriage glides horizontally above 6 BT50 pockets and drops straight down on Z-axis to unclamp/clamp each tool.</p>
+            <div class="tradeoff-list">
+              <div class="tradeoff tradeoff--pro">
+                <strong>Strengths:</strong> Ultra-clean silhouette, fastest visual readability across desktop &amp; mobile, crisp vertical Z-plunge makes active section unmistakable.
+              </div>
+              <div class="tradeoff tradeoff--con">
+                <strong>Tradeoff:</strong> Slightly more modern machining-center look than heavy floor-type boring iron; sequential return-then-pickup takes ~1.4s.
+              </div>
+            </div>
+            <div class="board-card__actions">
+              <button type="button" class="board-activate-btn" data-activate-concept="a">Test Concept A Live ↑</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT B BOARD -->
+        <article class="board-card" data-board-concept="b">
+          <div class="board-card__media">
+            <img src="./art/concept-b-swingarm-atc.webp" alt="Concept B: Industrial Twin-Arm Swing-Arm ATC Magazine and Heavy Cast-Iron Headstock Gantry" class="board-card__img">
+            <button type="button" class="board-zoom-btn" data-lightbox-src="./art/concept-b-swingarm-atc.webp" data-lightbox-title="Concept B — Twin-Arm Swing-Arm ATC">Expand ⤢</button>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__head">
+              <span class="board-card__tag">CONCEPT B</span>
+              <h3>Twin-Arm Swing-Arm ATC</h3>
+              <span class="board-card__mech">180° Dual-Gripper Cam Swap</span>
+            </div>
+            <p class="board-card__summary">Haas/Okuma/Mazak-inspired gunmetal headstock carrying an articulated double-ended gripper arm that swings out, rotates through a crisp 180° mechanical arc to swap tools, and parks cleanly.</p>
+            <div class="tradeoff-list">
+              <div class="tradeoff tradeoff--pro">
+                <strong>Strengths:</strong> Maximum "wow factor" for machinists and procurement engineers; unmistakable 180° dual-gripper theatre with warm tungsten bay accents.
+              </div>
+              <div class="tradeoff tradeoff--con">
+                <strong>Tradeoff:</strong> Busier mechanical geometry requires tighter visual discipline on small phone viewports so the arm never crowds pocket labels.
+              </div>
+            </div>
+            <div class="board-card__actions">
+              <button type="button" class="board-activate-btn" data-activate-concept="b">Test Concept B Live ↑</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT C BOARD -->
+        <article class="board-card" data-board-concept="c">
+          <div class="board-card__media">
+            <img src="./art/concept-c-floor-mill-bridge.webp" alt="Concept C: 5-Tonne Heavy Floor-Type Horizontal Boring Mill Bridge Gantry with Live DRO" class="board-card__img">
+            <button type="button" class="board-zoom-btn" data-lightbox-src="./art/concept-c-floor-mill-bridge.webp" data-lightbox-title="Concept C — 5t Floor-Type Boring Mill Bridge + DRO">Expand ⤢</button>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__head">
+              <span class="board-card__tag">CONCEPT C</span>
+              <h3>5t Floor-Type Boring Mill Bridge + DRO</h3>
+              <span class="board-card__mech">Bolted Bridge · Exposed Ballscrew · Live DRO</span>
+            </div>
+            <p class="board-card__summary">Tailored directly to C&amp;C's signature 5-tonne horizontal boring mill: heavy bolted forged-steel bridge beam, rotating exposed lead ballscrew, live Fanuc-style G-code / DRO console, and heavy bolted tool docks.</p>
+            <div class="tradeoff-list">
+              <div class="tradeoff tradeoff--pro">
+                <strong>Strengths:</strong> Uniquely C&amp;C (ties straight to their 5t boring capability), high-authority industrial weight, live G-code/DRO readout communicates precision immediately.
+              </div>
+              <div class="tradeoff tradeoff--con">
+                <strong>Tradeoff:</strong> Taller header footprint (~30–40px deeper than Concept A) to house the bolted flange beam, ballscrew channel, and DRO console comfortably.
+              </div>
+            </div>
+            <div class="board-card__actions">
+              <button type="button" class="board-activate-btn" data-activate-concept="c">Test Concept C Live ↑</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- REAL WORKSHOP PHOTO STRIP (Hydrated with @scout's real C&C workshop photos) -->
+    <section class="workshop-strip" id="workshopStrip" aria-label="C&amp;C Real Workshop Photography">
+      <div class="section-header section-header--compact">
+        <div>
+          <span class="section-eyebrow">AUTHENTIC WILSONTON FACILITY MEDIA</span>
+          <h2 class="section-title">C&amp;C Workshop &amp; Capability Gallery</h2>
+        </div>
+        <p class="section-subtitle">Click any capability below to fire the overhead CNC toolchanger to that division.</p>
+      </div>
+      <div class="workshop-grid" id="workshopGrid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="site-footer__left">
+        <strong>C&amp;C Machining &amp; Engineering</strong>
+        <span>2 Orford Court, Wilsonton QLD 4350 · Est. 1982 (Tasweld) · ABN 71 061 613 901</span>
+        <span class="site-footer__staged">Staged Preview · Expires 15 Jan 2027</span>
+      </div>
+      <div class="site-footer__right">
+        <a href="tel:0746332344">07 46 332 344</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:info@candcmachining.com.au">info@candcmachining.com.au</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FULL-RESOLUTION LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <span class="lightbox__title" id="lightboxTitle">Concept Preview</span>
+        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close preview">✕ Close</button>
+      </div>
+      <div class="lightbox__media">
+        <img src="" alt="" id="lightboxImg" class="lightbox__img">
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

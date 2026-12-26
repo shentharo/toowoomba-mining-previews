@@ -1,0 +1,2367 @@
+/* ==========================================================================
+   C&C Machining & Engineering — 3-Concept CNC Toolchanger & Gantry Showcase
+   Authentic Dark Industrial Machine-Shop Palette · Barlow Condensed / Inter / JetBrains Mono
+   ========================================================================== */
+
+:root {
+  --bg-page: #07090d;
+  --bg-surface: #0d1118;
+  --bg-elevated: #131924;
+  --bg-panel: #171f2c;
+  --bg-bay: #090d14;
+  --steel-hi: #dce3ec;
+  --steel-mid: #9ba7b8;
+  --steel-dim: #667488;
+  --steel-dark: #253042;
+  --border-hair: rgba(196, 210, 228, 0.13);
+  --border-strong: rgba(196, 210, 228, 0.24);
+  --cobalt: #1d6fe8;
+  --cobalt-bright: #4694ff;
+  --cobalt-deep: #0b2a5b;
+  --cobalt-glow: rgba(29, 111, 232, 0.34);
+  --coolant: #38bdf8;
+  --tungsten: #d99b43;
+  --tungsten-glow: rgba(217, 155, 67, 0.28);
+  --ruby: #dc2626;
+  --text-main: #e8eef6;
+  --text-muted: #93a1b5;
+  --text-dim: #68778c;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 100% 45% at 50% 0%, rgba(29, 111, 232, 0.09), transparent 65%),
+    linear-gradient(180deg, #07090d 0%, #090d14 45%, #07090d 100%);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================================================
+   TOP CONCEPT PICKER CONTROL BAR
+   ========================================================================== */
+
+.picker-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(7, 9, 13, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52);
+}
+
+.picker-bar__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.picker-bar__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.picker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cobalt-bright);
+  box-shadow: 0 0 8px var(--cobalt-bright);
+  flex-shrink: 0;
+}
+
+.picker-bar__label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--steel-hi);
+}
+
+.picker-bar__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--steel-dim);
+  padding: 2px 7px;
+  border: 1px solid var(--border-hair);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.concept-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: #0b0f16;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  flex: 1 1 auto;
+  max-width: 620px;
+}
+
+.concept-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  min-width: 0;
+}
+
+.concept-tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--steel-hi);
+}
+
+.concept-tab.is-active {
+  background: linear-gradient(180deg, rgba(29, 111, 232, 0.34) 0%, rgba(11, 42, 91, 0.58) 100%);
+  border-color: rgba(70, 148, 255, 0.85);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 rgba(125, 211, 252, 0.55), 0 0 18px rgba(29, 111, 232, 0.28);
+}
+
+.concept-tab__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cobalt-bright);
+}
+
+.concept-tab.is-active .concept-tab__code::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coolant);
+  box-shadow: 0 0 7px var(--coolant);
+  flex-shrink: 0;
+}
+
+.concept-tab.is-active .concept-tab__code {
+  color: #9ac5ff;
+}
+
+.concept-tab__name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.picker-bar__actions {
+  display: flex;
+  align-items: center;
+}
+
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(70, 148, 255, 0.55);
+  background: linear-gradient(180deg, #1d6fe8 0%, #1453b5 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(29, 111, 232, 0.25);
+  transition: transform 0.14s ease, filter 0.14s ease, background 0.18s ease;
+  white-space: nowrap;
+}
+
+.demo-btn:hover {
+  filter: brightness(1.08);
+}
+
+.demo-btn:active {
+  transform: translateY(1px);
+}
+
+.demo-btn.is-running {
+  background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+  border-color: rgba(217, 155, 67, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 16px rgba(217, 155, 67, 0.25);
+}
+
+.demo-btn__icon {
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   PAGE SHELL
+   ========================================================================== */
+
+.page-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ==========================================================================
+   LIVE INTERACTIVE CNC TOOLCHANGER HEADER (CONCEPTS A / B / C)
+   ========================================================================== */
+
+.cnc-stage {
+  position: relative;
+}
+
+.cnc-header {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, #111722 0%, #0b0f16 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Bolted steel top flange (subtle on A/B, heavy structural beam on Concept C) */
+.cnc-flange-bolts {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 24px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #252f3d 0%, #161d27 100%);
+  border-bottom: 2px solid #080b10;
+}
+
+.cnc-bridge-plate {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #93a7c2;
+  padding: 2px 10px;
+  border-radius: 2px;
+  background: rgba(6, 9, 14, 0.7);
+  border: 1px solid rgba(196, 210, 228, 0.16);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cnc-flange-bolts span {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  transform: rotate(30deg);
+  background: radial-gradient(circle at 35% 35%, #8a97aa, #323c4a 70%, #161b22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- TOP BAR: BRAND + LIVE DRO CONSOLE + LOCK BADGE ---- */
+.cnc-topbar {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 0.22) 100%);
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.cnc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cnc-brand__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #06080c;
+  border: 1px solid rgba(196, 210, 228, 0.18);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cnc-brand__logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cnc-brand__tag {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cnc-brand__est {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cnc-brand__concept-pill {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  color: var(--steel-hi);
+}
+
+/* Live DRO Console */
+.dro-console {
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  background: #05080e;
+  border: 1px solid rgba(70, 148, 255, 0.28);
+  border-radius: 6px;
+  padding: 7px 12px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.dro-axes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(196, 210, 228, 0.09);
+}
+
+.dro-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+
+.dro-readout.dro-readout--arm {
+  display: none;
+}
+
+.cnc-header--b .dro-axes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cnc-header--b .dro-readout.dro-readout--arm {
+  display: flex;
+}
+
+.dro-readout__axis {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cobalt-bright);
+}
+
+.dro-readout__val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e6f0ff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.dro-readout__unit {
+  font-size: 0.62rem;
+  color: var(--steel-dim);
+}
+
+.dro-status-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 5px;
+  min-width: 0;
+}
+
+.dro-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--steel-dim);
+}
+
+.dro-led.is-locked {
+  background: var(--coolant);
+  box-shadow: 0 0 8px var(--coolant);
+}
+
+.dro-led.is-moving {
+  background: var(--tungsten);
+  box-shadow: 0 0 8px var(--tungsten);
+}
+
+.dro-gcode {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #9ec5ff;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cnc-quick-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.cnc-lock-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(29, 111, 232, 0.14);
+  border: 1px solid rgba(70, 148, 255, 0.42);
+  color: #b7d6ff;
+  white-space: nowrap;
+}
+
+.cnc-lock-badge.is-changing {
+  background: rgba(217, 155, 67, 0.16);
+  border-color: rgba(217, 155, 67, 0.52);
+  color: #f4cb89;
+}
+
+.cnc-phone-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--steel-mid);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.cnc-phone-link:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   GANTRY BAY, PHOTOREALISTIC LINEAR RAIL, BALLSCREW & MOVING SPINDLE CARRIAGE
+   ========================================================================== */
+
+.gantry-bay {
+  position: relative;
+  height: 174px;
+  z-index: 15;
+  background:
+    linear-gradient(180deg, #070a10 0%, #0b1019 58%, #070a10 100%);
+  border-bottom: 1px solid var(--border-hair);
+  overflow-x: clip;
+  overflow-y: visible;
+  user-select: none;
+}
+
+/* Subtle machining-bay lighting wash */
+.gantry-bay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 85% at 50% 0%, rgba(29, 111, 232, 0.12), transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rail-assembly {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 78px;
+  pointer-events: none;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.62);
+}
+
+/* Photorealistic orthographic dual linear guide rail + central ground ballscrew */
+.rail-beam-top {
+  position: absolute;
+  inset: 0;
+  background-color: #161c26;
+  background-image: url('./art/rail-bg.webp');
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: auto 100%;
+  filter: brightness(0.96) contrast(1.06);
+  transition: filter 0.28s ease;
+}
+
+/* Subtle top/bottom anodized steel bevels framing the real rail photography */
+.rail-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(220, 232, 246, 0.25) 20%, rgba(220, 232, 246, 0.25) 80%, transparent);
+}
+
+.rail-guide--upper { top: 0; }
+.rail-guide--lower { bottom: 0; }
+
+/* Animated motion shimmer layered over the photographic central ballscrew channel */
+.rail-ballscrew {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  margin-top: -7px;
+  overflow: hidden;
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+}
+
+.rail-ballscrew__threads {
+  position: absolute;
+  inset: 0 -48px;
+  background: repeating-linear-gradient(
+    -70deg,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.08) 3px,
+    rgba(0, 0, 0, 0.45) 6px,
+    rgba(255, 255, 255, 0.15) 10px
+  );
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.rail-scale-ticks {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(210, 224, 240, 0.32) 0 1px,
+    transparent 1px 16px
+  );
+  opacity: 0.45;
+}
+
+/* ---- MOVING GANTRY CARRIAGE (Photorealistic Sprite + Live Telemetry) ---- */
+.gantry-carriage {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 112px;
+  height: 168px;
+  z-index: 20;
+  transform: translate3d(0px, 0, 0);
+  will-change: transform;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.carriage-saddle {
+  position: relative;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(7, 10, 16, 0.9);
+  border: 1px solid rgba(196, 210, 228, 0.28);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.carriage-plate {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #93a4ba;
+  white-space: nowrap;
+}
+
+.carriage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #1d6fe8 0%, #0f4496 100%);
+  border: 1px solid rgba(154, 197, 255, 0.55);
+  border-radius: 2px;
+  padding: 0 5px;
+  line-height: 1.35;
+}
+
+.carriage-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coolant);
+  box-shadow: 0 0 8px var(--coolant);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gantry-carriage[data-phase="unload"] .carriage-led,
+.gantry-carriage[data-phase="rapid"] .carriage-led,
+.gantry-carriage[data-phase="load"] .carriage-led,
+.gantry-carriage[data-phase="swing"] .carriage-led {
+  background: var(--tungsten);
+  box-shadow: 0 0 10px var(--tungsten);
+}
+
+/* ---- VERTICAL Z-AXIS PHOTOREALISTIC SPINDLE HEADSTOCK ---- */
+.spindle-quill {
+  position: relative;
+  margin-top: -2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, 0px, 0);
+  will-change: transform;
+  z-index: 4;
+}
+
+.carriage-sprite-wrap {
+  position: relative;
+  width: 58px;
+  height: 116px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.carriage-sprite {
+  width: 58px;
+  height: 116px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.84));
+  transition: filter 0.25s ease;
+}
+
+.carriage-coolant-glow {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -2px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.7), transparent 72%);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.spindle-clamp-ring {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--coolant);
+  box-shadow: 0 0 9px var(--coolant);
+  transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.spindle-clamp-ring.is-unclamped {
+  background: var(--tungsten);
+  box-shadow: 0 0 9px var(--tungsten);
+  opacity: 0.9;
+}
+
+.spindle-clamp-ring.is-lock-flash {
+  background: #ffffff;
+  box-shadow: 0 0 16px #38bdf8, 0 0 8px #ffffff;
+}
+
+.spindle-tool-mount {
+  width: 44px;
+  height: 44px;
+  margin-top: -4px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transform-origin: center top;
+  transition: opacity 0.14s ease;
+}
+
+.spindle-tool-mount svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.8));
+}
+
+/* Subtle machined spindle rotation shimmer when locked & running */
+.spindle-tool-mount.is-spinning svg {
+  animation: spindleHum 1.8s ease-in-out infinite;
+}
+
+@keyframes spindleHum {
+  0%, 100% { filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.78)) brightness(1); }
+  50% { filter: drop-shadow(0 5px 10px rgba(56, 189, 248, 0.38)) brightness(1.1); }
+}
+
+/* ---- CONCEPT B ARTICULATED 180° TWIN-ARM SWING-ARM RIG ---- */
+.swing-arm-rig {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 98px;
+  width: 124px;
+  height: 54px;
+  margin-left: -62px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.swing-arm-mount {
+  position: absolute;
+  right: 8px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8b99ab, #2c3543 70%, #151a22);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75);
+  display: grid;
+  place-items: center;
+}
+
+.swing-arm-pivot-bolt {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99b43;
+  box-shadow: 0 0 6px rgba(217, 155, 67, 0.65);
+}
+
+.swing-arm-bar {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 108px;
+  height: 15px;
+  margin-left: -54px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #cfd8e4 0%, #748396 48%, #343e4d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82);
+  transform-origin: center center;
+  transform: rotate(-18deg) translate3d(0, 0, 0);
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px;
+}
+
+.swing-arm-hub {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1d6fe8 0%, #0b2a5b 75%);
+  border: 2px solid #d5deea;
+  flex-shrink: 0;
+}
+
+.swing-gripper {
+  position: relative;
+  width: 18px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swing-jaw {
+  width: 18px;
+  height: 16px;
+  border: 3px solid #d99b43;
+  border-radius: 6px;
+  background: rgba(13, 17, 24, 0.8);
+}
+
+.swing-gripper--a .swing-jaw { border-left-color: transparent; }
+.swing-gripper--b .swing-jaw { border-right-color: transparent; }
+
+.swing-arm-slot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.swing-arm-slot svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85));
+}
+
+/* ==========================================================================
+   CONCEPT-SPECIFIC VISUAL DIFFERENTIATION (A vs B vs C)
+   ========================================================================== */
+
+/* CONCEPT A: Linear Billet Overhead ATC — Sleek brushed steel & cobalt */
+.cnc-header--a {
+  border-color: rgba(167, 180, 196, 0.28);
+}
+
+.cnc-header--a .rail-beam-top {
+  filter: brightness(1.06) contrast(1.04);
+}
+
+.cnc-header--a .rail-ballscrew {
+  opacity: 0.26;
+}
+
+/* CONCEPT B: Twin-Arm Swing-Arm ATC — Heavy gunmetal + tungsten machine-bay lighting */
+.cnc-header--b {
+  border-color: rgba(217, 155, 67, 0.36);
+  background: linear-gradient(180deg, #13151b 0%, #0b0d12 100%);
+}
+
+.cnc-header--b .gantry-bay {
+  height: 182px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(217, 155, 67, 0.14), transparent 70%),
+    linear-gradient(180deg, #0b0d12 0%, #131720 60%, #090b10 100%);
+}
+
+.cnc-header--b .rail-beam-top {
+  filter: brightness(0.78) contrast(1.14) sepia(0.16);
+}
+
+.cnc-header--b .carriage-sprite {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.9)) brightness(0.92) sepia(0.12) contrast(1.06);
+}
+
+.cnc-header--b .carriage-saddle {
+  border-color: rgba(217, 155, 67, 0.45);
+}
+
+.cnc-header--b .carriage-coolant-glow {
+  background: radial-gradient(ellipse at center, rgba(217, 155, 67, 0.72), transparent 72%);
+}
+
+.cnc-header--b .swing-arm-rig {
+  display: block;
+}
+
+.cnc-header--b .dro-console {
+  border-color: rgba(217, 155, 67, 0.34);
+}
+
+.cnc-header--b .dro-readout__axis {
+  color: var(--tungsten);
+}
+
+/* CONCEPT C: 5t Floor-Type Horizontal Boring Mill Bridge + Prominent Live DRO */
+.cnc-header--c {
+  border-color: rgba(70, 148, 255, 0.46);
+  background: linear-gradient(180deg, #10151f 0%, #080b11 100%);
+}
+
+.cnc-header--c .cnc-flange-bolts {
+  display: flex;
+}
+
+.cnc-header--c .dro-console {
+  background: #03070d;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 20px rgba(29, 111, 232, 0.16);
+  padding: 9px 14px;
+}
+
+.cnc-header--c .dro-readout__val {
+  font-size: 1.05rem;
+  color: #7dd3fc;
+}
+
+.cnc-header--c .dro-gcode {
+  color: #bae6fd;
+  font-weight: 600;
+}
+
+.cnc-header--c .gantry-bay {
+  height: 184px;
+}
+
+.cnc-header--c .rail-assembly {
+  height: 84px;
+  border-top: 2px solid rgba(196, 210, 228, 0.25);
+  border-bottom: 2px solid #040609;
+}
+
+.cnc-header--c .rail-beam-top {
+  filter: brightness(0.88) contrast(1.18) saturate(0.85);
+}
+
+.cnc-header--c .rail-ballscrew {
+  opacity: 0.65;
+  height: 18px;
+  margin-top: -9px;
+}
+
+.cnc-header--c .carriage-sprite {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.92)) contrast(1.12);
+}
+
+.cnc-header--c .carriage-saddle {
+  border-color: rgba(125, 211, 252, 0.45);
+}
+
+.cnc-header--c .pocket-btn {
+  border-radius: 4px;
+  border-width: 1.5px;
+  background:
+    radial-gradient(circle at 7px 7px, rgba(164, 179, 198, 0.55) 1.5px, transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) 7px, rgba(164, 179, 198, 0.55) 1.5px, transparent 2px),
+    radial-gradient(circle at 7px calc(100% - 7px), rgba(164, 179, 198, 0.45) 1.5px, transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), rgba(164, 179, 198, 0.45) 1.5px, transparent 2px),
+    linear-gradient(180deg, #131924 0%, #0b0f17 100%);
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+/* ==========================================================================
+   6 INTERACTIVE TOOL MAGAZINE POCKETS
+   ========================================================================== */
+
+.tool-magazine {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 14px 12px;
+  background: linear-gradient(180deg, #0b0f16 0%, #0e141f 100%);
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.pocket-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 210, 228, 0.14);
+  background: linear-gradient(180deg, #141b27 0%, #0d121b 100%);
+  color: var(--text-main);
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+  min-width: 0;
+}
+
+.pocket-btn:hover {
+  border-color: rgba(70, 148, 255, 0.55);
+  background: linear-gradient(180deg, #1a2434 0%, #101723 100%);
+}
+
+.pocket-btn:focus-visible {
+  outline: 2px solid var(--cobalt-bright);
+  outline-offset: 2px;
+}
+
+.pocket-btn.is-active {
+  border-color: rgba(70, 148, 255, 0.85);
+  background: linear-gradient(180deg, rgba(29, 111, 232, 0.2) 0%, rgba(11, 42, 91, 0.35) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 18px rgba(29, 111, 232, 0.22);
+}
+
+.pocket-btn.is-target {
+  border-color: rgba(217, 155, 67, 0.8);
+  box-shadow: 0 0 14px rgba(217, 155, 67, 0.24);
+}
+
+.pocket-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.pocket-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--steel-mid);
+  letter-spacing: 0.05em;
+}
+
+.pocket-btn.is-active .pocket-code {
+  color: #9ac5ff;
+}
+
+.pocket-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f3b4d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pocket-btn.is-active .pocket-led {
+  background: var(--coolant);
+  box-shadow: 0 0 9px var(--coolant);
+}
+
+.pocket-btn.is-target .pocket-led {
+  background: var(--tungsten);
+  box-shadow: 0 0 9px var(--tungsten);
+}
+
+/* Machined Tool Fork Cradle inside Each Pocket */
+.pocket-cradle {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.045), transparent 72%),
+    #070a10;
+  border: 1px solid rgba(196, 210, 228, 0.1);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Physical U-fork clamp visual inside pocket */
+.pocket-cradle::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3c4758, #7b899c, #3c4758);
+  opacity: 0.7;
+}
+
+.pocket-tool-svg {
+  width: 42px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.pocket-tool-svg svg {
+  width: 40px;
+  height: 42px;
+}
+
+.pocket-btn[data-in-pocket="false"] .pocket-tool-svg {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.92);
+}
+
+.pocket-empty-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--coolant);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-transform: uppercase;
+}
+
+.pocket-btn[data-in-pocket="false"] .pocket-empty-label {
+  opacity: 0.92;
+}
+
+.pocket-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--steel-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pocket-label-short {
+  display: none;
+}
+
+.pocket-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pocket-btn.is-active .pocket-sub {
+  color: #9ec5ff;
+}
+
+/* ---- FOOTER SEQUENCE TELEMETRY STRIP ---- */
+.cnc-footer-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 18px;
+  background: #080b11;
+  flex-wrap: wrap;
+}
+
+.sequence-steps {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.seq-step {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.seq-step.is-active {
+  color: #e6f2ff;
+  background: rgba(29, 111, 232, 0.2);
+  border-color: rgba(70, 148, 255, 0.5);
+}
+
+.seq-step.is-working {
+  color: #fde6b5;
+  background: rgba(217, 155, 67, 0.2);
+  border-color: rgba(217, 155, 67, 0.55);
+}
+
+.seq-sep {
+  color: var(--steel-dark);
+  font-size: 0.85rem;
+}
+
+.cnc-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   LIVE DIVISION PREVIEW HERO PANEL
+   ========================================================================== */
+
+.division-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 24px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hair);
+  background: linear-gradient(135deg, #101622 0%, #0b0f17 100%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  align-items: center;
+}
+
+.division-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.division-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.division-tool-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(29, 111, 232, 0.16);
+  border: 1px solid rgba(70, 148, 255, 0.45);
+  color: #9ec5ff;
+}
+
+.division-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--steel-dim);
+}
+
+.division-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.division-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.division-specs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.division-specs li {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--steel-hi);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-hair);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.division-specs li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--cobalt-bright);
+  flex-shrink: 0;
+}
+
+.division-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: filter 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.btn-primary {
+  border: 1px solid rgba(70, 148, 255, 0.65);
+  background: linear-gradient(180deg, #1d6fe8 0%, #124da8 100%);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.09);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--steel-hi);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(70, 148, 255, 0.55);
+  background: rgba(29, 111, 232, 0.1);
+}
+
+/* Machine Viewport Image Frame */
+.viewport-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #06090e;
+  aspect-ratio: 16 / 10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.viewport-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.viewport-img.is-swapping {
+  opacity: 0.35;
+  transform: scale(1.02);
+}
+
+.viewport-hud {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #e6f0ff;
+  background: rgba(6, 9, 14, 0.8);
+  border: 1px solid rgba(196, 210, 228, 0.22);
+  padding: 4px 8px;
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewport-hud--tl { left: 10px; }
+.viewport-hud--tr { right: 10px; color: var(--coolant); }
+
+.viewport-hud__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coolant);
+}
+
+.viewport-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 14, 0.9) 75%);
+  font-size: 0.78rem;
+  color: var(--steel-hi);
+}
+
+/* ==========================================================================
+   SECTION HEADERS
+   ========================================================================== */
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cobalt-bright);
+  margin-bottom: 4px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  margin: 0;
+  max-width: 560px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   UPGRADED BRAND LOGO SHOWCASE
+   ========================================================================== */
+
+.brand-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+}
+
+.brand-plate {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hair);
+  background: linear-gradient(180deg, #101621 0%, #0b0f16 100%);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brand-plate__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plate-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  color: var(--steel-mid);
+  width: fit-content;
+}
+
+.plate-badge--cobalt {
+  color: #9ec5ff;
+  border-color: rgba(70, 148, 255, 0.45);
+  background: rgba(29, 111, 232, 0.14);
+}
+
+.zoom-trigger {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--steel-hi);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-hair);
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+
+.zoom-trigger:hover {
+  border-color: var(--cobalt-bright);
+  color: #ffffff;
+}
+
+.brand-plate__canvas {
+  background: #06080c;
+  border: 1px solid rgba(196, 210, 228, 0.12);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+}
+
+.brand-plate__img {
+  max-height: 150px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-plate__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.brand-specs-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.brand-specs-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-hair);
+}
+
+.swatch__chip {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.swatch__meta {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  min-width: 0;
+}
+
+.swatch__meta strong {
+  color: var(--steel-hi);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.original-logo-ref {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111827;
+  margin-top: auto;
+}
+
+.original-logo-ref__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.original-logo-ref__img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   PHOTOREALISTIC CONCEPT BOARDS GALLERY (3 SIDE-BY-SIDE)
+   ========================================================================== */
+
+.boards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hair);
+  background: linear-gradient(180deg, #101622 0%, #0b0f17 100%);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+}
+
+.board-card.is-selected {
+  border-color: rgba(70, 148, 255, 0.8);
+  box-shadow: 0 0 0 1px rgba(70, 148, 255, 0.35), 0 18px 38px rgba(29, 111, 232, 0.14);
+}
+
+.board-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #06090e;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.board-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.board-card:hover .board-card__img {
+  transform: scale(1.025);
+}
+
+.board-card__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: rgba(29, 111, 232, 0.14);
+  border: 1px solid rgba(70, 148, 255, 0.48);
+  color: #b8d7ff;
+}
+
+.board-zoom-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(7, 10, 16, 0.84);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.board-zoom-btn:hover {
+  border-color: var(--cobalt-bright);
+  background: rgba(29, 111, 232, 0.85);
+}
+
+.board-card__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.board-card__head h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.board-card__mech {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--cobalt-bright);
+}
+
+.board-card__summary {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.tradeoff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.tradeoff {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border-left: 3px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--steel-mid);
+}
+
+.tradeoff strong {
+  color: var(--steel-hi);
+}
+
+.tradeoff--pro {
+  border-left-color: var(--cobalt-bright);
+}
+
+.tradeoff--con {
+  border-left-color: var(--tungsten);
+}
+
+.board-card__actions {
+  padding-top: 4px;
+}
+
+.board-activate-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.board-activate-btn:hover,
+.board-card.is-selected .board-activate-btn {
+  background: linear-gradient(180deg, #1d6fe8 0%, #1350ae 100%);
+  border-color: rgba(70, 148, 255, 0.7);
+}
+
+/* ==========================================================================
+   REAL C&C WORKSHOP PHOTO STRIP
+   ========================================================================== */
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.workshop-tile {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+  background: #0a0e15;
+  overflow: hidden;
+  text-align: left;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.workshop-tile:hover {
+  border-color: rgba(70, 148, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+.workshop-tile.is-active {
+  border-color: var(--cobalt-bright);
+  box-shadow: 0 0 0 1px rgba(70, 148, 255, 0.4);
+}
+
+.workshop-tile__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #06090e;
+}
+
+.workshop-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workshop-tile__meta {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workshop-tile__code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--cobalt-bright);
+  font-weight: 700;
+}
+
+.workshop-tile__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--steel-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   FOOTER & LIGHTBOX
+   ========================================================================== */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hair);
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.site-footer__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.site-footer__left strong {
+  color: var(--steel-hi);
+}
+
+.site-footer__staged {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9ec5ff;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(70, 148, 255, 0.35);
+  background: rgba(29, 111, 232, 0.12);
+}
+
+.site-footer__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.site-footer__right a {
+  color: var(--steel-mid);
+  text-decoration: none;
+}
+
+.site-footer__right a:hover {
+  color: #ffffff;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 10, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox__panel {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 100%);
+  max-height: 92vh;
+  background: #0c111a;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.lightbox__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lightbox__close {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.lightbox__media {
+  padding: 14px;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  background: #06080c;
+}
+
+.lightbox__img {
+  max-height: 78vh;
+  width: auto;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN — TABLET & PHONE (390px ZERO HORIZONTAL OVERFLOW)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .cnc-topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dro-console {
+    grid-column: 1 / -1;
+    max-width: none;
+    order: 3;
+  }
+
+  .boards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .division-card,
+  .brand-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workshop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .picker-bar__inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .picker-bar__sub {
+    display: none;
+  }
+
+  .picker-bar__meta {
+    flex: 1 1 auto;
+  }
+
+  .picker-bar__actions {
+    order: 2;
+  }
+
+  .demo-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .concept-switcher {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    gap: 4px;
+    padding: 3px;
+  }
+
+  .concept-tab {
+    padding: 5px 5px;
+  }
+
+  .concept-tab__code {
+    font-size: 0.56rem;
+  }
+
+  .concept-tab__name {
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+    line-height: 1.12;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .page-shell {
+    padding: 12px 10px 40px;
+    gap: 20px;
+  }
+
+  .cnc-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+
+  .cnc-brand {
+    gap: 9px;
+  }
+
+  .cnc-brand__logo {
+    height: 34px;
+  }
+
+  .cnc-brand__est {
+    font-size: 0.58rem;
+  }
+
+  .cnc-brand__concept-pill {
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .cnc-quick-contact {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .cnc-lock-badge {
+    font-size: 0.62rem;
+    padding: 3px 6px;
+    max-width: 72%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cnc-phone-link {
+    font-size: 0.7rem;
+  }
+
+  .dro-console {
+    padding: 6px 8px;
+  }
+
+  .dro-axes {
+    gap: 6px;
+  }
+
+  .cnc-header--b .dro-axes {
+    gap: 4px;
+  }
+
+  .dro-readout {
+    gap: 3px;
+  }
+
+  .dro-readout__axis {
+    font-size: 0.62rem;
+  }
+
+  .dro-readout__val {
+    font-size: 0.76rem;
+  }
+
+  .cnc-header--b .dro-readout__val {
+    font-size: 0.7rem;
+  }
+
+  .dro-readout__unit {
+    font-size: 0.54rem;
+  }
+
+  .cnc-header--c .dro-readout__val {
+    font-size: 0.82rem;
+  }
+
+  .dro-gcode {
+    font-size: 0.61rem;
+  }
+
+  /* Compact 6-pocket gantry bay that fits cleanly inside 390px with ZERO overflow */
+  .gantry-bay {
+    height: 136px;
+  }
+
+  .cnc-header--b .gantry-bay,
+  .cnc-header--c .gantry-bay {
+    height: 142px;
+  }
+
+  .rail-assembly,
+  .cnc-header--c .rail-assembly {
+    height: 58px;
+  }
+
+  .gantry-carriage {
+    width: 60px;
+    height: 128px;
+  }
+
+  .carriage-saddle {
+    padding: 1px 4px;
+    gap: 3px;
+  }
+
+  .carriage-plate {
+    display: none;
+  }
+
+  .carriage-badge {
+    font-size: 0.58rem;
+    padding: 0 4px;
+  }
+
+  .carriage-led {
+    width: 5px;
+    height: 5px;
+  }
+
+  .carriage-sprite-wrap,
+  .carriage-sprite {
+    width: 40px;
+    height: 80px;
+  }
+
+  .spindle-clamp-ring {
+    width: 18px;
+  }
+
+  .spindle-tool-mount {
+    width: 32px;
+    height: 34px;
+    margin-top: -3px;
+  }
+
+  .spindle-tool-mount svg {
+    width: 30px;
+    height: 32px;
+  }
+
+  .swing-arm-rig {
+    top: 68px;
+    width: 68px;
+    margin-left: -34px;
+  }
+
+  .swing-arm-bar {
+    width: 62px;
+    height: 12px;
+    margin-left: -31px;
+  }
+
+  .swing-arm-mount {
+    right: 4px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .swing-arm-slot,
+  .swing-arm-slot svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tool-magazine {
+    gap: 4px;
+    padding: 8px 6px 9px;
+  }
+
+  .pocket-btn {
+    padding: 5px 2px 6px;
+    gap: 3px;
+  }
+
+  .pocket-code {
+    font-size: 0.56rem;
+  }
+
+  .pocket-led {
+    width: 5px;
+    height: 5px;
+  }
+
+  .pocket-cradle {
+    height: 38px;
+  }
+
+  .pocket-cradle::before {
+    width: 18px;
+    height: 3px;
+    top: 4px;
+  }
+
+  .pocket-tool-svg,
+  .pocket-tool-svg svg {
+    width: 28px;
+    height: 30px;
+  }
+
+  .pocket-empty-label {
+    font-size: 0.44rem;
+    letter-spacing: 0;
+  }
+
+  .pocket-label-full {
+    display: none;
+  }
+
+  .pocket-label-short {
+    display: inline;
+    font-size: 0.65rem;
+    letter-spacing: 0.01em;
+  }
+
+  .pocket-sub {
+    display: none;
+  }
+
+  .cnc-footer-strip {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .seq-step {
+    font-size: 0.57rem;
+    padding: 2px 5px;
+  }
+
+  .cnc-hint {
+    font-size: 0.72rem;
+  }
+
+  .division-card {
+    padding: 16px 14px;
+    gap: 16px;
+  }
+
+  .division-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .swatch-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workshop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cnc-flange-bolts {
+    padding: 5px 12px;
+  }
+
+  .cnc-flange-bolts span {
+    width: 8px;
+    height: 8px;
+  }
+}

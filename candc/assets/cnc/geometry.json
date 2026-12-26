@@ -1,0 +1,165 @@
+{
+  "headerImage": "assets/cnc/header-base.webp",
+  "gantryImage": "assets/cnc/gantry-gripper.webp",
+  "headerWidthPx": 1344,
+  "headerHeightPx": 378,
+  "headerAspect": 3.555556,
+  "railTop": 5.291,
+  "railY": 16.4021,
+  "railBottom": 28.0423,
+  "railTravelMinCx": 28.5714,
+  "railTravelMaxCx": 85.2679,
+  "gantryY": 0.0,
+  "gantryWidth": 16.4435,
+  "gantryHeight": 88.0952,
+  "gantryPixelSize": [
+    221,
+    333
+  ],
+  "gantryClawAnchorX": 55.6561,
+  "gantryClawAnchorY": 79.8799,
+  "pockets": [
+    {
+      "index": 0,
+      "id": "cnc",
+      "toolNumber": "T01",
+      "label": "CNC",
+      "toolFile": "assets/cnc/tool-1-cnc.webp",
+      "plateLeft": 25.0744,
+      "plateTop": 28.3069,
+      "plateWidth": 7.0685,
+      "plateHeight": 7.672,
+      "plateCx": 28.5714,
+      "toolCx": 28.5714,
+      "toolTop": 35.9788,
+      "toolWidth": 7.7381,
+      "toolHeight": 32.8042,
+      "toolPixelSize": [
+        104,
+        124
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    },
+    {
+      "index": 1,
+      "id": "boring",
+      "toolNumber": "T02",
+      "label": "BORING",
+      "toolFile": "assets/cnc/tool-2-boring.webp",
+      "plateLeft": 33.0357,
+      "plateTop": 28.3069,
+      "plateWidth": 7.2917,
+      "plateHeight": 7.672,
+      "plateCx": 36.6443,
+      "toolCx": 36.6815,
+      "toolTop": 35.9788,
+      "toolWidth": 6.25,
+      "toolHeight": 58.7302,
+      "toolPixelSize": [
+        84,
+        222
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    },
+    {
+      "index": 2,
+      "id": "fab",
+      "toolNumber": "T03",
+      "label": "FAB",
+      "toolFile": "assets/cnc/tool-3-fab.webp",
+      "plateLeft": 41.2202,
+      "plateTop": 28.3069,
+      "plateWidth": 7.1429,
+      "plateHeight": 7.672,
+      "plateCx": 44.7545,
+      "toolCx": 44.7917,
+      "toolTop": 35.9788,
+      "toolWidth": 8.631,
+      "toolHeight": 57.1429,
+      "toolPixelSize": [
+        116,
+        216
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    },
+    {
+      "index": 3,
+      "id": "rebuilds",
+      "toolNumber": "T04",
+      "label": "REBUILDS",
+      "toolFile": "assets/cnc/tool-4-rebuilds.webp",
+      "plateLeft": 49.3304,
+      "plateTop": 28.3069,
+      "plateWidth": 7.2173,
+      "plateHeight": 7.672,
+      "plateCx": 52.9018,
+      "toolCx": 52.9018,
+      "toolTop": 35.9788,
+      "toolWidth": 7.1429,
+      "toolHeight": 48.6772,
+      "toolPixelSize": [
+        96,
+        184
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    },
+    {
+      "index": 4,
+      "id": "products",
+      "toolNumber": "T05",
+      "label": "PRODUCTS",
+      "toolFile": "assets/cnc/tool-5-products.webp",
+      "plateLeft": 57.4405,
+      "plateTop": 28.3069,
+      "plateWidth": 7.2917,
+      "plateHeight": 7.672,
+      "plateCx": 61.0491,
+      "toolCx": 61.0863,
+      "toolTop": 35.9788,
+      "toolWidth": 6.25,
+      "toolHeight": 44.4444,
+      "toolPixelSize": [
+        84,
+        168
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    },
+    {
+      "index": 5,
+      "id": "quote",
+      "toolNumber": "T06",
+      "label": "QUOTE",
+      "toolFile": "assets/cnc/tool-6-quote.webp",
+      "plateLeft": 65.625,
+      "plateTop": 28.3069,
+      "plateWidth": 7.1429,
+      "plateHeight": 7.672,
+      "plateCx": 69.1592,
+      "toolCx": 69.1964,
+      "toolTop": 35.9788,
+      "toolWidth": 6.25,
+      "toolHeight": 48.1481,
+      "toolPixelSize": [
+        84,
+        182
+      ],
+      "shankAnchorX": 50.0,
+      "shankAnchorY": 0.0
+    }
+  ],
+  "spindleChuck": {
+    "cx": 89.2857,
+    "cy": 71.6931,
+    "boreLeft": 87.9464,
+    "boreRight": 90.625,
+    "boreDiameterY": 12.6984,
+    "toolLoadLen": 14.5089,
+    "gantryDockCx": 85.2679,
+    "notes": "When a tool is loaded horizontally, its BT50 taper (top of tool sprite, rotated +90deg clockwise so cutting tip points LEFT!) inserts cleanly into bore at (cx=89.29%, cy=71.69%) with flange flush at boreLeft=87.95%."
+  }
+}

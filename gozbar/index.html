@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="en-AU" data-theme="chrome">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="./assets/gozbar-mark.png" />
 
   <title>GOZBAR Truck Bullbars — Custom Australian Made Bullbars &amp; Bumpers | Wellcamp QLD</title>
-  <meta name="description" content="Redesign demo for GOZBAR Truck Bullbars, 251 O'Mara Road, Wellcamp QLD 4350. Custom structural-grade alloy Road Train bullbars, Hi-Way bullbars, custom bumpers, repairs &amp; Cutting Edge Metal Polishing for Kenworth, Western Star, DAF &amp; MACK — 4–6 week turnaround Australia-wide." />
+  <meta name="description" content="Custom Australian-made Road Train bullbars, Hi-Way bullbars, custom bumpers, repairs &amp; Cutting Edge Metal Polishing for Kenworth, Western Star, DAF &amp; MACK trucks — built in Wellcamp QLD in 4–6 weeks and shipped Australia-wide." />
   <meta name="robots" content="noindex, nofollow, noai, noimageai" />
-  <meta name="theme-color" content="#07090d" />
+  <meta name="theme-color" content="#111215" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="GOZBAR Truck Bullbars — Interactive Redesign Demo" />
+  <meta property="og:site_name" content="GOZBAR Truck Bullbars — Redesign Demo" />
   <meta property="og:locale" content="en_AU" />
-  <meta property="og:title" content="GOZBAR Truck Bullbars | Interactive 3D Bullbar Builder &amp; Redesign Demo" />
-  <meta property="og:description" content="Live interactive 3D Gozbar Bullbar Configurator (Road Train, Hi-Way &amp; Bumpers), mirror-polished chrome header with working High-Beam spotlights, real Wellcamp installs &amp; 4–6 week build quote tool." />
+  <meta property="og:title" content="GOZBAR Truck Bullbars | No Bull. Just Bar. — Wellcamp QLD" />
+  <meta property="og:description" content="Cinematic bullbar impact intro, TIG-welded chrome navigation bar, Australian highway bitumen framing, and clean Ex-Guard-grade commercial layout for Kenworth, Western Star, DAF &amp; MACK." />
   <meta property="og:url" content="https://shentharo.github.io/toowoomba-mining-previews/gozbar/" />
   <meta property="og:image" content="https://shentharo.github.io/toowoomba-mining-previews/gozbar/og-preview.jpg" />
   <meta property="og:image:secure_url" content="https://shentharo.github.io/toowoomba-mining-previews/gozbar/og-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="GOZBAR Truck Bullbars interactive 3D configurator and website redesign demo" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GOZBAR Truck Bullbars | Custom Australian Made Bullbars — Redesign Demo" />
-  <meta name="twitter:description" content="Spin &amp; configure a mirror-polished 3D Gozbar Road Train, Hi-Way, or Bumper live, toggle High-Beam spotlights, and spec your build in seconds." />
+  <meta name="twitter:title" content="GOZBAR Truck Bullbars | Wellcamp QLD" />
+  <meta name="twitter:description" content="Custom Australian-made Road Train bullbars, Hi-Way bullbars &amp; bumpers in 4–6 weeks." />
   <meta name="twitter:image" content="https://shentharo.github.io/toowoomba-mining-previews/gozbar/og-preview.jpg" />
 
   <script type="application/ld+json">
@@ -36,7 +35,7 @@
     "url": "https://gozbar.com.au/",
     "telephone": "+61499030050",
     "email": "sales@gozbar.com.au",
-    "description": "Australian-made custom structural-grade aluminium and steel truck bullbars, Road Train bullbars, Hi-Way bullbars, custom bumpers, repairs and on-site Cutting Edge Metal Polishing for Kenworth, Western Star, DAF and Mack trucks.",
+    "description": "Australian-made custom structural-grade aluminium and steel Road Train bullbars, Hi-Way bullbars, custom bumpers, repairs and Cutting Edge Metal Polishing for Kenworth, Western Star, DAF and Mack trucks.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "251 O'Mara Road",
@@ -51,555 +50,484 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <div class="a4-shell">
-    <!-- TOP PREVIEW BAR -->
-    <div class="preview-bar" role="region" aria-label="Concept theme switcher">
-      <div class="container preview-bar-inner">
-        <div class="theme-group">
-          <span class="preview-label">Preview Theme</span>
-          <div class="theme-pills" role="tablist" aria-label="Visual themes">
-            <button class="theme-btn is-active" type="button" role="tab" aria-selected="true" data-theme-set="chrome">
-              <span class="swatch swatch-chrome" aria-hidden="true"></span><span><span class="theme-prefix">Outback </span>Night Chrome</span>
-            </button>
-            <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="daylight">
-              <span class="swatch swatch-daylight" aria-hidden="true"></span><span><span class="theme-prefix">Showroom </span>Daylight</span>
-            </button>
-            <button class="theme-btn" type="button" role="tab" aria-selected="false" data-theme-set="gold">
-              <span class="swatch swatch-gold" aria-hidden="true"></span><span><span class="theme-prefix">Road Train </span>Gold</span>
-            </button>
-          </div>
-        </div>
+<body class="intro-active">
+  <!-- CINEMATIC TRUCK CHARGE & BULLBAR IMPACT OVERLAY -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+    <div class="intro-highway-bg"></div>
+    <div class="intro-speedlines"></div>
+    <div class="intro-truck-rig" id="introTruckRig">
+      <img
+        src="./assets/truck-charge-intro.webp"
+        alt=""
+        class="intro-truck-img"
+        width="1440"
+        height="810"
+      />
+      <div class="intro-headlight-bloom"></div>
+    </div>
+    <div class="intro-flash" id="introFlash"></div>
+    <canvas class="intro-sparks" id="introSparks"></canvas>
+    <div class="intro-caption" id="introCaption">
+      <span class="intro-kicker">WELLCAMP QLD · 90MM &amp; 106MM STRUCTURAL ALLOY</span>
+      <span class="intro-wordmark">NO BULL. JUST BAR.</span>
+    </div>
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">Skip Intro →</button>
+  </div>
 
-        <div class="ups-brand-chip" title="Interactive redesign demo by Urban Print Studio Melbourne &amp; CAD GURUs — link expires 15 Jan 2027">
-          <span class="ups-pill-label">Interactive Demo<span class="ups-pill-expiry"> · Expires 15 Jan 2027</span></span>
-          <img class="ups-logo" src="./assets/logo.png" alt="Urban Print Studio Melbourne" />
+  <!-- HIGHWAY BITUMEN SHELL WRAPPER (Bitumen Road Shoulders on Left & Right) -->
+  <div class="highway-backdrop" id="highwayBackdrop">
+    <div class="road-corridor" id="roadCorridor">
+
+      <!-- TOP UTILITY BAR (Ultra-slim Ex-Guard restraint) -->
+      <div class="utility-bar">
+        <div class="u-inner">
+          <span class="u-tagline">AUSTRALIAN MADE IN WELLCAMP QLD · 4–6 WEEK TURNAROUND</span>
+          <div class="u-right">
+            <a href="#quote" class="u-link open-spec-trigger">251 O’Mara Rd, Wellcamp</a>
+            <a href="tel:0499030050" class="u-phone">0499 030 050</a>
+            <button type="button" class="u-replay" id="replayIntroBtn" title="Replay bullbar impact intro">↻ Replay Intro</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- SIGNATURE MIRROR-ALLOY BULLBAR HEADER WITH LIVE HIGH-BEAM SPOTLIGHTS & AMBER MARKERS -->
-    <header class="bullbar-header-wrap" id="bullbarHeaderWrap">
-      <div class="bullbar-stage" id="bullbarStage" data-beams="off">
-        <img
-          src="./assets/bullbar-header.webp"
-          alt="GOZBAR mirror-polished aluminium road train truck bullbar header bar with bolted backing plate and LED spotlights"
-          class="bullbar-base-img"
-          width="1344"
-          height="512"
-          draggable="false"
-        />
-        <!-- Dynamic Chrome Specular Sweep -->
-        <div class="chrome-sheen" id="chromeSheen" aria-hidden="true"></div>
+      <!-- CHROME & TIG-WELDED TOP NAVIGATION BAR -->
+      <header class="welded-header" id="weldedHeader">
+        <div class="welded-nav-bar">
+          <div class="welded-sheen" id="weldedSheen" aria-hidden="true"></div>
 
-        <!-- Live Interactive LED Spotlights & Amber Marker Glows -->
-        <div class="header-lights-layer" aria-hidden="true">
-          <span class="hdr-spot hdr-spot-left"></span>
-          <span class="hdr-spot hdr-spot-right"></span>
-          <span class="hdr-beam-cone hdr-beam-left"></span>
-          <span class="hdr-beam-cone hdr-beam-right"></span>
-          <span class="hdr-marker hdr-m-left"></span>
-          <span class="hdr-marker hdr-m-right"></span>
+          <a href="#top" class="welded-brand" aria-label="GOZBAR Truck Bullbars Home">
+            <img src="./assets/gozbar-logo.webp" alt="GOZBAR Truck Bullbars" width="210" height="72" />
+          </a>
+
+          <nav class="welded-links" aria-label="Primary Navigation">
+            <a href="#showcase" class="w-link">BULLBARS</a>
+            <a href="#results" class="w-link">WHY GOZBAR</a>
+            <a href="#repairs" class="w-link">REPAIRS &amp; POLISH</a>
+            <a href="#installs" class="w-link">INSTALLS</a>
+          </nav>
+
+          <div class="welded-cta-wrap">
+            <button type="button" class="welded-cta open-spec-trigger" data-preset="roadtrain">
+              GET A QUOTE
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
 
-        <!-- Logo Home Hotspot & Bolted Steel Plate Nav -->
-        <nav class="bullbar-plate-nav" aria-label="Primary Bullbar Navigation">
-          <a href="#top" class="bar-logo-hotspot" aria-label="GOZBAR Truck Bullbars Home" title="GOZBAR Truck Bullbars — Back to Top"></a>
-          <div class="bar-plates-row" id="barPlatesRow">
-            <a href="#builder" class="bar-plate is-active" data-nav="builder"><span class="plate-led"></span><span>3D BUILDER</span></a>
-            <a href="#products" class="bar-plate" data-nav="hiway"><span class="plate-led"></span><span>HI-WAY</span></a>
-            <a href="#products" class="bar-plate" data-nav="roadtrain"><span class="plate-led"></span><span>ROAD TRAIN</span></a>
-            <a href="#products" class="bar-plate" data-nav="bumper"><span class="plate-led"></span><span>BUMPERS</span></a>
-            <a href="#repairs" class="bar-plate" data-nav="repairs"><span class="plate-led"></span><span>REPAIRS</span></a>
-            <a href="#quote" class="bar-plate bar-plate-cta" data-nav="quote"><span class="plate-led"></span><span>QUOTE</span></a>
-          </div>
+        <!-- Clean Mobile Nav Drawer -->
+        <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="Mobile Navigation">
+          <a href="#showcase">BULLBARS &amp; BUMPERS</a>
+          <a href="#results">WHY GOZBAR</a>
+          <a href="#repairs">REPAIRS &amp; CUTTING EDGE POLISH</a>
+          <a href="#installs">RECENT WELLCAMP INSTALLS</a>
+          <a href="tel:0499030050">CALL 0499 030 050</a>
+          <button type="button" class="btn btn-red btn-block open-spec-trigger" data-preset="roadtrain">BUILD &amp; QUOTE YOUR BAR →</button>
         </nav>
+      </header>
+
+      <main id="top" class="page-canvas">
+        <!-- BAND 1: EX-GUARD STYLE IMMEDIATE ABOVE-THE-FOLD ROUTING HERO -->
+        <section class="hero-routing-wrap">
+          <div class="hero-dark-card">
+            <span class="micro-kicker gold-kicker">FIND YOUR GOZBAR · KENWORTH · WESTERN STAR · DAF · MACK</span>
+            <h1>WHAT DO YOU DRIVE?</h1>
+
+            <div class="route-cards-grid">
+              <!-- Card 1: Road Train -->
+              <a href="#showcase" class="route-card" data-select-bar="roadtrain">
+                <div class="route-photo">
+                  <span class="route-badge">90mm / 106mm HD · Up to 5 Posts</span>
+                  <img src="./assets/hero-t909-roadtrain.webp" alt="Kenworth T909 fitted with GOZBAR Road Train bullbar" width="1500" height="680" />
+                </div>
+                <div class="route-bar route-bar-red">
+                  <span class="route-title">ROAD TRAIN BULLBAR</span>
+                  <span class="route-action">Explore Bars →</span>
+                </div>
+              </a>
+
+              <!-- Card 2: Hi-Way -->
+              <a href="#showcase" class="route-card" data-select-bar="hiway">
+                <div class="route-photo">
+                  <span class="route-badge">High-Clearance 4-Post · Tippers &amp; Highway</span>
+                  <img src="./assets/k200-hiway.webp" alt="Kenworth K200 fitted with GOZBAR Hi-Clearance Hi-Way bullbar" width="960" height="640" />
+                </div>
+                <div class="route-bar route-bar-gold">
+                  <span class="route-title">HI-WAY BULLBAR</span>
+                  <span class="route-action">Explore Bars →</span>
+                </div>
+              </a>
+
+              <!-- Card 3: Bumpers -->
+              <a href="#showcase" class="route-card" data-select-bar="bumper">
+                <div class="route-photo">
+                  <span class="route-badge">Black, Red or Chassis-Matched Backing Plate</span>
+                  <img src="./assets/mack-superliner-shed.webp" alt="Mack Superliner fitted with mirror-polished GOZBAR bullbar and mudflaps" width="1200" height="760" />
+                </div>
+                <div class="route-bar route-bar-gold">
+                  <span class="route-title">CUSTOM BUMPERS</span>
+                  <span class="route-action">Explore Bumpers →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Clean Australian Made Emblem Trust Strip (Ex-Guard rhythm) -->
+          <div class="au-trust-strip">
+            <img src="./assets/gozbar-mark.png" alt="" class="trust-emblem" width="44" height="44" />
+            <span class="trust-text">TRUCK BULLBARS MADE IN <strong class="au-accent">WELLCAMP, AUSTRALIA</strong></span>
+            <img src="./assets/gozbar-mark.png" alt="" class="trust-emblem" width="44" height="44" />
+          </div>
+        </section>
+
+        <!-- BAND 2: HIGH-CONTRAST DARK KPI RESULTS CARD -->
+        <section class="section-band" id="results">
+          <div class="results-dark-card">
+            <div class="results-top-rule" aria-hidden="true"></div>
+            <div class="results-header">
+              <div>
+                <span class="micro-kicker gold-kicker">REAL-WORLD RESULTS</span>
+                <h2>NO BULL. JUST BAR.<br />BUILT FASTER. BUILT STRONGER.</h2>
+              </div>
+              <p class="results-blurb">
+                Started by Graeme “Goz” Dawson out of Dawson’s Haulage to end 6-month industry wait times — thickest structural alloy, deal-direct pricing, and nationwide freight from Toowoomba.
+              </p>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-item">
+                <span class="kpi-num">4–6 WKS</span>
+                <span class="kpi-label">Typical Wellcamp Build Lead Time</span>
+                <span class="kpi-sub">Streamlined production built to beat legacy waitlists</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">200+</span>
+                <span class="kpi-label">Bullbars Built &amp; Installed</span>
+                <span class="kpi-sub">Fitted on-site or freighted direct across Australia</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">50+ YRS</span>
+                <span class="kpi-label">Combined Craft · 5.0 ★ Rated</span>
+                <span class="kpi-sub">Australian-sourced structural aluminium &amp; heavy steel</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 3: ASYMMETRIC PROOF-TO-ACTION SPLIT CARD (Ex-Guard Layout) -->
+        <section class="section-band">
+          <div class="band-intro">
+            <span class="micro-kicker">FROM SPEC TO HIGHWAY</span>
+            <h2 class="dark-h2">PUT REAL PROTECTION ON THE FRONT.</h2>
+          </div>
+
+          <div class="split-action-card">
+            <div class="split-visual">
+              <div class="diag-stripes" aria-hidden="true"></div>
+              <span class="field-tag">GOZBAR ON THE WARREGO</span>
+              <img src="./assets/kw-pipe-roadtrain.webp" alt="Kenworth road train hauling pipe fitted with heavy-duty GOZBAR bullbar" loading="lazy" width="960" height="640" />
+            </div>
+
+            <div class="split-content">
+              <span class="micro-kicker gold-kicker">SPEC YOUR RIG IN 60 SECONDS</span>
+              <h3>CONFIGURE &amp; QUOTE YOUR GOZBAR</h3>
+              <p>
+                Pick your Kenworth, Western Star, DAF, or MACK model, choose post section, knuckles, and chassis-matched backing plate colour, and send straight to our Wellcamp workshop.
+              </p>
+
+              <button type="button" class="btn btn-red open-spec-trigger" data-preset="roadtrain">
+                OPEN BAR SPEC BUILDER →
+              </button>
+
+              <div class="split-links">
+                <a href="#installs" class="split-link-row">
+                  <div>
+                    <small>WELLCAMP SHOWCASE</small>
+                    <strong>SEE RECENT CUSTOMER INSTALLS</strong>
+                  </div>
+                  <span class="row-arrow">→</span>
+                </a>
+                <a href="#repairs" class="split-link-row">
+                  <div>
+                    <small>ON-SITE AT 251 O’MARA RD</small>
+                    <strong>REPAIRS &amp; CUTTING EDGE METAL POLISHING</strong>
+                  </div>
+                  <span class="row-arrow">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 4: INTERACTIVE OFF-WHITE STUDIO CUTOUT SHOWCASE (Ex-Guard Angled Backplate!) -->
+        <section class="section-band showcase-section" id="showcase">
+          <div class="showcase-grid">
+            <div class="showcase-left">
+              <span class="micro-kicker">VEHICLE-SPECIFIC BULLBARS &amp; BUMPERS</span>
+              <h2 class="dark-h2">ENGINEERED FOR WHAT YOU HAUL.</h2>
+              <p class="showcase-desc" id="scDesc">
+                Built for long-haul and outback highway work — massive 90mm or 106mm posts, multi-knuckle lower bracing, optional 5th centre post, and 20-tonne steel tow pin recovery.
+              </p>
+
+              <!-- 3-Tab Switcher -->
+              <div class="sc-tabs" role="tablist" aria-label="GOZBAR Product Lines">
+                <button type="button" class="sc-tab is-active" role="tab" aria-selected="true" data-sc="roadtrain">ROAD TRAIN</button>
+                <button type="button" class="sc-tab" role="tab" aria-selected="false" data-sc="hiway">HI-WAY</button>
+                <button type="button" class="sc-tab" role="tab" aria-selected="false" data-sc="bumper">BUMPERS</button>
+              </div>
+
+              <!-- 3 Razor-Sharp Spec Callout Cards -->
+              <div class="sc-specs-grid">
+                <div class="sc-spec-card">
+                  <span class="sc-spec-kicker" id="scK1">POSTS &amp; TUBING</span>
+                  <strong id="scV1">90MM STD / 106MM HD</strong>
+                  <span id="scS1">4-post standard or 5th centre post upgrade</span>
+                </div>
+                <div class="sc-spec-card">
+                  <span class="sc-spec-kicker" id="scK2">LOWER BRACING</span>
+                  <strong id="scV2">1–4 KNUCKLES (2 RADAR)</strong>
+                  <span id="scS2">Bottom tube or rail + 20t steel tow pin</span>
+                </div>
+                <div class="sc-spec-card">
+                  <span class="sc-spec-kicker" id="scK3">FITMENT &amp; FINISH</span>
+                  <strong id="scV3">DIRECT CAB ALIGNMENT</strong>
+                  <span id="scS3">Spotlight strips, eyebolts &amp; custom markers</span>
+                </div>
+              </div>
+
+              <div class="sc-marques">
+                <span><strong>KENWORTH</strong> Full Range</span>
+                <span><strong>WESTERN STAR</strong> 48/4900</span>
+                <span><strong>DAF</strong> Current CF</span>
+                <span><strong>MACK</strong> Superliner &amp; Titan</span>
+              </div>
+
+              <button type="button" class="btn btn-red open-spec-trigger" id="scQuoteBtn" data-preset="roadtrain">
+                QUOTE ROAD TRAIN BULLBAR →
+              </button>
+            </div>
+
+            <!-- Right: Bold Ex-Guard-Style Angled Graphic Backplate + REAL Studio Cutout! -->
+            <div class="showcase-right">
+              <div class="angled-stage">
+                <div class="angled-backplate" id="angledBackplate" aria-hidden="true"></div>
+                <span class="angled-top-tag" id="scTopTag">ROAD TRAIN SPEC</span>
+                <img
+                  src="./assets/cutout-t950-roadtrain.webp"
+                  alt="GOZBAR Road Train aluminium bullbar fitted to Kenworth T950"
+                  class="angled-cutout-img"
+                  id="scCutoutImg"
+                  width="784"
+                  height="920"
+                />
+                <div class="angled-floating-badge">
+                  <span class="af-kicker" id="scFloatKicker">FLAGSHIP OUTBACK</span>
+                  <strong id="scFloatTitle">ROAD TRAIN BULLBAR</strong>
+                  <span class="af-sub" id="scFloatSub">4–6 Week Build · Shipped Australia-Wide</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 5: CLEAN 3-UP RECENT WELLCAMP INSTALLS GALLERY -->
+        <section class="section-band" id="installs">
+          <div class="band-head-row">
+            <div>
+              <span class="micro-kicker">FRESH OUT OF 251 O’MARA RD, WELLCAMP</span>
+              <h2 class="dark-h2">RECENT GOZBAR INSTALLS.</h2>
+            </div>
+            <button type="button" class="btn btn-dark open-spec-trigger" data-preset="roadtrain">BOOK YOUR BUILD SLOT →</button>
+          </div>
+
+          <div class="installs-grid">
+            <figure class="inst-card">
+              <img src="./assets/hero-t909-roadtrain.webp" alt="Blue Kenworth T909 fitted with GOZBAR GB025 Road Train bullbar" loading="lazy" width="1500" height="680" />
+              <figcaption><strong>Kenworth T909</strong><span>4-Post Road Train · Mirror Polish</span></figcaption>
+            </figure>
+            <figure class="inst-card">
+              <img src="./assets/mack-superliner-shed.webp" alt="Mack Superliner fitted with mirror-polished GOZBAR bullbar" loading="lazy" width="1200" height="760" />
+              <figcaption><strong>MACK Superliner</strong><span>Heavy Alloy Road Train · Wellcamp Fit</span></figcaption>
+            </figure>
+            <figure class="inst-card">
+              <img src="./assets/k200-hiway.webp" alt="Black and gold Kenworth K200 fitted with GOZBAR Hi-Clearance Hi-Way bullbar" loading="lazy" width="960" height="640" />
+              <figcaption><strong>Kenworth K200</strong><span>Hi-Clearance Hi-Way · Dawson Spec</span></figcaption>
+            </figure>
+            <figure class="inst-card">
+              <img src="./assets/kw-t909-white.webp" alt="White Kenworth T909 with GOZBAR 4-post aluminium bullbar" loading="lazy" width="960" height="640" />
+              <figcaption><strong>Kenworth T909</strong><span>Clean White &amp; Mirror Alloy</span></figcaption>
+            </figure>
+            <figure class="inst-card">
+              <img src="./assets/kw-front-bluesky.webp" alt="Kenworth with GOZBAR bullbar under Queensland blue sky" loading="lazy" width="900" height="960" />
+              <figcaption><strong>Kenworth Outback</strong><span>Spotlight Strips &amp; Chrome Eyebolts</span></figcaption>
+            </figure>
+            <figure class="inst-card">
+              <img src="./assets/kw-sunset-yard.webp" alt="Black and white Kenworth with GOZBAR bullbar at Wellcamp at dusk" loading="lazy" width="900" height="960" />
+              <figcaption><strong>Kenworth Linehaul</strong><span>Custom Chassis-Matched Finish</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- BAND 6: REPAIRS, CUTTING EDGE POLISHING & GOZ'S STORY -->
+        <section class="section-band" id="repairs">
+          <div class="repairs-dark-card">
+            <div class="repairs-left">
+              <span class="micro-kicker gold-kicker">ON-SITE REPAIRS &amp; CUTTING EDGE METAL POLISHING</span>
+              <h2>RESTORED. POLISHED.<br />BACK ON THE HIGHWAY.</h2>
+              <p>
+                Took a roo strike or need an older bar brought back to mirror gloss? Our Wellcamp fabricators straighten, re-weld, and restore damaged bullbars and bumpers — working directly alongside <strong>Cutting Edge Metal Polishing</strong> right on-site at 251 O’Mara Road so your rig isn’t sitting off the road between shops.
+              </p>
+              <div class="repairs-pillars">
+                <div><strong>Australian Materials</strong><span>Thick structural-grade alloy &amp; steel sourced locally.</span></div>
+                <div><strong>Deal Direct</strong><span>Direct to owner-drivers, fleets &amp; truck dealerships.</span></div>
+                <div><strong>Built by Truckies</strong><span>Founded Feb 2024 by Graeme “Goz” Dawson (Dawson’s Haulage).</span></div>
+                <div><strong>Australia-Wide Freight</strong><span>Shipped nationwide or fitted in Wellcamp QLD.</span></div>
+              </div>
+              <div class="repairs-actions">
+                <button type="button" class="btn btn-red open-spec-trigger" data-preset="repair">BOOK REPAIR / POLISH →</button>
+                <a href="tel:0499030050" class="btn btn-outline-light">CALL 0499 030 050</a>
+              </div>
+            </div>
+
+            <div class="repairs-right">
+              <div class="mudflap-plate">
+                <img src="./assets/cutout-gozbar-mudflaps.webp" alt="GOZBAR structural aluminium bullbar with branded GOZBAR Truck Bullbars mudflaps" loading="lazy" width="960" height="911" />
+                <div class="mudflap-caption">
+                  <strong>251 O’Mara Road, Wellcamp QLD 4350</strong>
+                  <span>Fabrication, Structural Repairs &amp; Cutting Edge Metal Polishing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- CLEAN ORGANIZED DARK FOOTER -->
+      <footer class="site-footer" id="quote">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <img src="./assets/gozbar-logo.webp" alt="GOZBAR Truck Bullbars" width="220" height="75" loading="lazy" />
+            <p>Australian-made heavy truck bullbars, bumpers, repairs &amp; metal polishing — engineered for Kenworth, Western Star, DAF &amp; MACK.</p>
+          </div>
+          <div>
+            <h4>PRODUCTS</h4>
+            <a href="#showcase" data-select-bar="roadtrain">Road Train Bullbar</a>
+            <a href="#showcase" data-select-bar="hiway">Hi-Way Bullbar</a>
+            <a href="#showcase" data-select-bar="bumper">Custom Bumpers</a>
+            <a href="#repairs">Repairs &amp; Polishing</a>
+          </div>
+          <div>
+            <h4>TRUCK MAKES</h4>
+            <span>Kenworth (Full Range)</span>
+            <span>Western Star (4800 / 4900)</span>
+            <span>DAF (Current CF)</span>
+            <span>MACK (Superliner &amp; Titan)</span>
+          </div>
+          <div>
+            <h4>WELLCAMP HQ</h4>
+            <a href="tel:0499030050"><strong>0499 030 050</strong></a>
+            <a href="mailto:sales@gozbar.com.au">sales@gozbar.com.au</a>
+            <span>251 O’Mara Road, Wellcamp QLD 4350</span>
+            <span>Lead Time: 4–6 Weeks Nationwide</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© GOZBAR Truck Bullbars · Wellcamp QLD 4350 · No Bull. Just Bar.</span>
+          <span class="demo-credit">Redesign concept by <a href="https://urbanprintstudio.com.au/cad-gurus" target="_blank" rel="noopener noreferrer">Urban Print Studio Melbourne &amp; CAD GURUs</a> · Demo expires 15 Jan 2027</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CLEAN SLIDE-OVER SPEC & QUOTE BUILDER MODAL -->
+  <div class="spec-modal-backdrop" id="specModal" hidden role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
+    <div class="spec-modal">
+      <div class="spec-modal-head">
+        <div>
+          <span class="micro-kicker gold-kicker">WELLCAMP DIRECT · 4–6 WEEK BUILD QUEUE</span>
+          <h3 id="specModalTitle">BUILD YOUR GOZBAR SPEC</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeSpecModal" aria-label="Close">✕</button>
       </div>
 
-      <!-- Mobile Tactile Nav Keypad -->
-      <nav class="bar-mobile-keypad" aria-label="Mobile Navigation">
-        <a href="#builder" class="mob-key is-active" data-nav="builder"><span>3D BUILDER</span><small>LIVE</small></a>
-        <a href="#products" class="mob-key" data-nav="hiway"><span>HI-WAY</span><small>4-POST</small></a>
-        <a href="#products" class="mob-key" data-nav="roadtrain"><span>ROAD TRAIN</span><small>90/106MM</small></a>
-        <a href="#products" class="mob-key" data-nav="bumper"><span>BUMPERS</span><small>CUSTOM</small></a>
-        <a href="#repairs" class="mob-key" data-nav="repairs"><span>REPAIRS</span><small>POLISH</small></a>
-        <a href="#quote" class="mob-key mob-key-cta" data-nav="quote"><span>QUOTE</span><small>4–6 WKS</small></a>
-      </nav>
-    </header>
-
-    <!-- STICKY TRUCKER TELEMETRY & HIGH-BEAM CONTROL BAR -->
-    <div class="status-dock" id="statusDock" role="region" aria-label="Wellcamp workshop status and spotlight controls">
-      <div class="container status-dock-inner">
-        <div class="dock-left">
-          <span class="dock-dot" aria-hidden="true"></span>
-          <span class="dock-text" id="dockStatusText">WELLCAMP QLD · 4–6 WEEK TURNAROUND · KENWORTH · WESTERN STAR · DAF · MACK</span>
+      <div class="spec-modal-body">
+        <div class="m-field">
+          <label for="mTruck">1. Truck Make &amp; Model</label>
+          <select id="mTruck">
+            <option value="Kenworth — T909 / T659 / T950">Kenworth — T909 / T659 / T950</option>
+            <option value="Kenworth — K200 / T610 / SAR">Kenworth — K200 / T610 / SAR</option>
+            <option value="Western Star — 4800 / 4900">Western Star — 4800 / 4900</option>
+            <option value="MACK — Superliner &amp; Titan">MACK — Superliner &amp; Titan</option>
+            <option value="DAF — Current CF">DAF — Current CF</option>
+          </select>
         </div>
-        <div class="dock-actions">
-          <button type="button" class="dock-btn" id="headerBeamsBtn" aria-pressed="false">
-            <span class="beam-icon" aria-hidden="true">☀</span>
-            <span id="headerBeamsLabel">High Beams: OFF</span>
-          </button>
-          <button type="button" class="dock-btn dock-btn-gold" id="chromeFlashBtn">
-            <span>✦ Polish Sheen</span>
-          </button>
+
+        <div class="m-field">
+          <label>2. Product / Service</label>
+          <div class="m-seg-4" id="mStyleGroup">
+            <button type="button" class="m-seg is-active" data-val="roadtrain">Road Train</button>
+            <button type="button" class="m-seg" data-val="hiway">Hi-Way</button>
+            <button type="button" class="m-seg" data-val="bumper">Bumper</button>
+            <button type="button" class="m-seg" data-val="repair">Repair / Polish</button>
+          </div>
+        </div>
+
+        <div class="m-row-2" id="mStructuralRow">
+          <div class="m-field">
+            <label for="mPosts">Posts &amp; Section</label>
+            <select id="mPosts">
+              <option value="4-Post · 90mm Standard">4-Post · 90mm Standard</option>
+              <option value="4-Post · 106mm Heavy-Duty Upgrade">4-Post · 106mm Heavy-Duty Upgrade</option>
+              <option value="5-Post (+5th Centre Post) · 90mm">5-Post (+5th Centre Post) · 90mm</option>
+              <option value="5-Post (+5th Centre Post) · 106mm HD">5-Post (+5th Centre Post) · 106mm HD</option>
+            </select>
+          </div>
+          <div class="m-field">
+            <label for="mKnuckles">Knuckles &amp; Lower Guard</label>
+            <select id="mKnuckles">
+              <option value="1 Knuckle · Bottom Tube">1 Knuckle · Bottom Tube</option>
+              <option value="2 Knuckles (Radar Compatible) · Bottom Tube">2 Knuckles (Radar Compatible) · Bottom Tube</option>
+              <option value="3 Knuckles · Bottom Tube">3 Knuckles · Bottom Tube</option>
+              <option value="4 Knuckles · Bottom Tube">4 Knuckles · Bottom Tube</option>
+              <option value="Bottom Rail Configuration">Bottom Rail Configuration</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="m-row-2">
+          <div class="m-field">
+            <label for="mBacking">Steel Backing Plate Colour</label>
+            <select id="mBacking">
+              <option value="Standard Gloss Black">Standard Gloss Black</option>
+              <option value="Standard Gozbar Red">Standard Gozbar Red</option>
+              <option value="Custom Chassis-Matched Colour">Custom Chassis-Matched Colour</option>
+            </select>
+          </div>
+          <div class="m-field">
+            <label for="mSignage">Custom Signage / Fleet Name (Optional)</label>
+            <input type="text" id="mSignage" placeholder="e.g. Dawson's Haulage" maxlength="32" />
+          </div>
+        </div>
+
+        <div class="m-checks">
+          <label><input type="checkbox" id="mMarkers" checked /> Amber LED Marker Lights</label>
+          <label><input type="checkbox" id="mSpots" checked /> Spotlight Mounting Strips</label>
+          <label><input type="checkbox" id="mFourBolts" /> 4× Chrome Eyebolts + 20t Tow Pin</label>
+          <label><input type="checkbox" id="mMudflaps" checked /> GOZBAR Mudflaps</label>
+        </div>
+
+        <div class="m-actions">
+          <a id="mMailtoBtn" class="btn btn-red btn-block" href="mailto:sales@gozbar.com.au">Email Spec to sales@gozbar.com.au →</a>
+          <button type="button" id="mCopyBtn" class="btn btn-dark btn-block">Copy Spec Summary</button>
+          <span class="m-toast" id="mToast" hidden>Copied build spec to clipboard!</span>
         </div>
       </div>
     </div>
-
-    <main id="top">
-      <!-- HERO SECTION: Unobstructed Real Gozbar Kenworth T909 Road Train -->
-      <section class="hero" id="heroSection">
-        <div class="hero-photo-frame">
-          <img
-            class="hero-bg"
-            src="./assets/hero-t909-roadtrain.webp"
-            alt="Blue Kenworth T909 road train fitted with a mirror-polished 4-post GOZBAR Road Train bullbar in Queensland"
-            width="1500"
-            height="680"
-          />
-          <div class="hero-photo-vignette" aria-hidden="true"></div>
-          <div class="hero-photo-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>251 O’MARA RD, WELLCAMP QLD · REAL GOZBAR GB025 KENWORTH T909 ROAD TRAIN BUILD</span>
-          </div>
-        </div>
-
-        <div class="hero-copy-band">
-          <div class="container hero-copy-inner">
-            <div class="hero-eyebrow-row">
-              <span class="hero-pill"><span class="pill-dot"></span>AUSTRALIAN MADE · DRIVER APPROVED · DEAL DIRECT</span>
-              <span class="hero-pill hero-pill-gold">⚡ 4–6 WEEK BUILD LEAD TIME</span>
-            </div>
-
-            <h1>NO BULL. JUST BAR. BUILT TOUGH IN WELLCAMP.</h1>
-
-            <p class="hero-lead">
-              Custom structural-grade aluminium &amp; steel <strong>Road Train Bullbars</strong>, <strong>Hi-Way Bullbars</strong>, and <strong>Custom Bumpers</strong> engineered for <strong>Kenworth, Western Star, DAF &amp; MACK</strong> — fabricated, fitted, and mirror-polished in 4–6 weeks and shipped Australia-wide.
-            </p>
-
-            <div class="hero-ctas">
-              <a href="#builder" class="btn btn-primary">Launch Live 3D Bar Builder ↓</a>
-              <a href="tel:0499030050" class="btn btn-outline">Call 0499 030 050</a>
-              <a href="#gallery" class="btn btn-ghost">See Recent Installs</a>
-            </div>
-
-            <div class="hero-stats">
-              <div class="stat-item">
-                <span class="stat-num">200+</span>
-                <span class="stat-lbl">Bullbars Installed</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">4–6 WKS</span>
-                <span class="stat-lbl">Industry-Fast Turnaround</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">50+ YRS</span>
-                <span class="stat-lbl">Combined Fabrication Craft</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">5.0 ★</span>
-                <span class="stat-lbl">Australian Driver Rated</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TRUCK MARQUE STRIP -->
-      <div class="marque-strip" aria-label="Supported heavy truck makes">
-        <div class="container marque-strip-inner">
-          <span class="marque-kicker">PURPOSE-BUILT TO FIT AUSTRALIA’S HEAVY FLEETS DIRECT OR VIA DEALERSHIPS</span>
-          <div class="marque-names">
-            <span>KENWORTH · FULL RANGE</span>
-            <span>WESTERN STAR · 4800 / 4900</span>
-            <span>DAF · CURRENT CF</span>
-            <span>MACK · SUPERLINER &amp; TITAN</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 🔥 SIGNATURE INTERACTIVE 3D BULLBAR CONFIGURATOR (#builder) -->
-      <section class="section builder-section" id="builder">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">INTERACTIVE 3D SHOWROOM · DRAG TO SPIN 360°</span>
-            <h2>BUILD YOUR GOZBAR IN REAL TIME.</h2>
-            <p class="section-sub">
-              Pick your truck, bar style, post size, knuckles, backing-plate colour, lights, and custom fleet signage — watch your bar update live in 3D before sending your exact build straight to Wellcamp.
-            </p>
-          </div>
-
-          <div class="studio-grid">
-            <!-- LEFT: 3D Interactive Chrome Viewport -->
-            <div class="viewport-card">
-              <div class="viewport-toolbar">
-                <div class="vp-badges">
-                  <span class="vp-chip" id="vpModelChip">KENWORTH T909 · ROAD TRAIN</span>
-                  <span class="vp-chip vp-chip-gold" id="vpSpecChip">4-POST · 90MM · 1 KNUCKLE</span>
-                </div>
-                <div class="vp-cam-controls">
-                  <button type="button" class="vp-btn is-active" id="vpSpinBtn" aria-pressed="true" title="Toggle auto turntable">⟳ Auto-Spin</button>
-                  <button type="button" class="vp-btn" id="vpNightBtn" aria-pressed="false" title="Toggle Night Haul lighting &amp; High Beams">☾ Night Haul</button>
-                  <button type="button" class="vp-btn" id="vpFrontBtn" title="Snap front view">Front</button>
-                  <button type="button" class="vp-btn" id="vpAngleBtn" title="Snap 3/4 hero angle">3/4</button>
-                </div>
-              </div>
-
-              <div class="canvas-wrap" id="canvasWrap">
-                <canvas id="gozbar3dCanvas" width="960" height="600" aria-label="Interactive 3D GOZBAR Truck Bullbar configurator"></canvas>
-                <div class="canvas-hint" id="canvasHint">Drag to rotate 360° · Live chrome reflections</div>
-                <div class="canvas-hud-bottom">
-                  <span id="hudFinish">MIRROR POLISH (CUTTING EDGE)</span>
-                  <span id="hudLead">EST. WELLCAMP LEAD TIME: 4–6 WEEKS</span>
-                </div>
-              </div>
-
-              <!-- Live Spec Strip under 3D Canvas -->
-              <div class="cad-pitch-callout">
-                <div>
-                  <strong>Live CAD-to-Web Concept:</strong> In a full production build, Urban Print Studio &amp; <strong>CAD GURUs</strong> drop Gozbar’s actual SolidWorks / Inventor STEP CAD files straight into this 3D viewer — exact weldment geometry for every Kenworth, Mack, DAF &amp; Western Star mount.
-                </div>
-              </div>
-            </div>
-
-            <!-- RIGHT: Configurator Controls + Live Spec RFQ -->
-            <aside class="config-panel">
-              <div class="cfg-block">
-                <label class="cfg-label" for="truckSelect">1. Truck Make &amp; Model</label>
-                <select id="truckSelect" class="cfg-select">
-                  <option value="kenworth-t909" selected>Kenworth — T909 / T659 / T950</option>
-                  <option value="kenworth-k200">Kenworth — K200 / T610 / SAR</option>
-                  <option value="western-star">Western Star — 4800 / 4900</option>
-                  <option value="mack">MACK — Superliner &amp; Titan</option>
-                  <option value="daf-cf">DAF — Current CF</option>
-                </select>
-              </div>
-
-              <div class="cfg-block">
-                <span class="cfg-label">2. Bullbar / Bumper Style</span>
-                <div class="seg-grid seg-3" id="barStyleGroup">
-                  <button type="button" class="seg-btn is-active" data-style="roadtrain">Road Train</button>
-                  <button type="button" class="seg-btn" data-style="hiway">Hi-Way</button>
-                  <button type="button" class="seg-btn" data-style="bumper">Bumper</button>
-                </div>
-              </div>
-
-              <div class="cfg-block" id="structuralOptionsBlock">
-                <span class="cfg-label">3. Structural Spec (Posts, Tubing &amp; Knuckles)</span>
-                <div class="cfg-row-2">
-                  <div>
-                    <span class="cfg-sublabel">Post Config</span>
-                    <div class="seg-grid seg-2" id="postCountGroup">
-                      <button type="button" class="seg-btn is-active" data-posts="4">4-Post</button>
-                      <button type="button" class="seg-btn" data-posts="5">5-Post (+5th)</button>
-                    </div>
-                  </div>
-                  <div>
-                    <span class="cfg-sublabel">Post Section</span>
-                    <div class="seg-grid seg-2" id="postSizeGroup">
-                      <button type="button" class="seg-btn is-active" data-postsize="90">90mm Std</button>
-                      <button type="button" class="seg-btn" data-postsize="106">106mm HD</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="cfg-row-2" style="margin-top:10px;">
-                  <div>
-                    <span class="cfg-sublabel">Knuckles (Bottom Tube)</span>
-                    <div class="seg-grid seg-4" id="knuckleGroup">
-                      <button type="button" class="seg-btn is-active" data-knuckles="1">1</button>
-                      <button type="button" class="seg-btn" data-knuckles="2">2 Radar</button>
-                      <button type="button" class="seg-btn" data-knuckles="3">3</button>
-                      <button type="button" class="seg-btn" data-knuckles="4">4</button>
-                    </div>
-                  </div>
-                  <div>
-                    <span class="cfg-sublabel">Lower Guard</span>
-                    <div class="seg-grid seg-2" id="lowerGuardGroup">
-                      <button type="button" class="seg-btn is-active" data-lower="tube">Bottom Tube</button>
-                      <button type="button" class="seg-btn" data-lower="rail">Bottom Rail</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cfg-block">
-                <span class="cfg-label">4. Alloy Finish &amp; Steel Backing Plate Colour</span>
-                <div class="seg-grid seg-3" id="finishGroup">
-                  <button type="button" class="seg-btn is-active" data-finish="mirror">Mirror Polish</button>
-                  <button type="button" class="seg-btn" data-finish="raw">Raw Mill Alloy</button>
-                  <button type="button" class="seg-btn" data-finish="black">Satin Black</button>
-                </div>
-
-                <div class="swatch-row" id="backingColorGroup" aria-label="Backing plate colour">
-                  <button type="button" class="color-dot is-active" data-color="#14161a" data-cname="Gloss Black" style="background:#14161a" title="Standard Gloss Black"></button>
-                  <button type="button" class="color-dot" data-color="#cc1e26" data-cname="Gozbar Red" style="background:#cc1e26" title="Standard Gozbar Red"></button>
-                  <button type="button" class="color-dot" data-color="#1d5f9e" data-cname="Kenworth Blue" style="background:#1d5f9e" title="Chassis Match: Kenworth Blue"></button>
-                  <button type="button" class="color-dot" data-color="#c99322" data-cname="Dawson Gold" style="background:#c99322" title="Chassis Match: Heritage Gold"></button>
-                  <button type="button" class="color-dot" data-color="#0d6e4c" data-cname="Fleet Green" style="background:#0d6e4c" title="Chassis Match: Fleet Green"></button>
-                  <button type="button" class="color-dot" data-color="#f1f4f8" data-cname="Arctic White" style="background:#f1f4f8" title="Chassis Match: White"></button>
-                  <label class="custom-color-wrap" title="Pick custom fleet chassis colour">
-                    <input type="color" id="customBackingColor" value="#8b1d2c" aria-label="Custom backing plate colour" />
-                    <span>Custom</span>
-                  </label>
-                </div>
-                <span class="cfg-micro" id="backingColorReadout">Backing Plate: Standard Gloss Black</span>
-              </div>
-
-              <div class="cfg-block">
-                <span class="cfg-label">5. Lights, Recovery &amp; Custom Signage</span>
-                <div class="toggle-chips">
-                  <label class="chip-check"><input type="checkbox" id="optMarkers" checked /><span>Amber LED Markers</span></label>
-                  <label class="chip-check"><input type="checkbox" id="optSpots" checked /><span>Twin LED Spotlights</span></label>
-                  <label class="chip-check"><input type="checkbox" id="optFourBolts" /><span>4× Eyebolts + 20t Tow Pin</span></label>
-                  <label class="chip-check"><input type="checkbox" id="optMudflaps" checked /><span>GOZBAR Mudflaps</span></label>
-                </div>
-                <div class="sign-input-row">
-                  <label class="cfg-sublabel" for="customSignText">Custom Laser-Cut Plate / Fleet Name (live on 3D bar)</label>
-                  <input type="text" id="customSignText" maxlength="18" value="GOZBAR" placeholder="e.g. DAWSON'S HAULAGE" />
-                </div>
-              </div>
-
-              <div class="cfg-actions">
-                <a id="builderMailtoBtn" class="btn btn-primary btn-block" href="mailto:sales@gozbar.com.au">
-                  Email This Build to sales@gozbar.com.au
-                </a>
-                <button type="button" id="copyBuildBtn" class="btn btn-outline btn-block">Copy Full Build Spec</button>
-                <span class="copy-toast" id="copyToast" role="status" hidden>Copied Gozbar build specification!</span>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- PRODUCT LINEUP (#products) — Real Optimized Transparent Studio Cutouts -->
-      <section class="section" id="products">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">PREMIUM AUSTRALIAN MADE · FROM START TO FINISH</span>
-            <h2>THREE PURPOSE-BUILT LINES. ZERO COMPROMISE.</h2>
-            <p class="section-sub">
-              Fabricated from thick, locally sourced Australian structural-grade aluminium &amp; steel — engineered for perfect cab alignment across Kenworth, Western Star, DAF &amp; MACK.
-            </p>
-          </div>
-
-          <div class="product-grid">
-            <!-- CARD 1: HI-WAY -->
-            <article class="product-card">
-              <div class="product-stage">
-                <span class="prod-tag">HIGH CLEARANCE · 4-POST</span>
-                <img src="./assets/cutout-hiway-kw.webp" alt="GOZBAR Hi-Way 4-post aluminium bullbar fitted to white and green Kenworth truck" loading="lazy" width="869" height="920" />
-              </div>
-              <div class="product-body">
-                <h3>Hi-Way Bullbar</h3>
-                <p>The lighter, high-clearance option built for city work, highway freight, tippers, and earthmoving — maximising approach angles over uneven job sites.</p>
-                <ul class="spec-bullets">
-                  <li><strong>4-Post Structural Design</strong> protecting radiator &amp; panels</li>
-                  <li><strong>Alloy Number Plate Mount</strong> (removable over tow box or on tube)</li>
-                  <li><strong>Spotlight Strips</strong> on lowest tube &amp; top outer sections</li>
-                  <li><strong>2× Chrome Eyebolts</strong> + built-in mudflap provisions</li>
-                  <li>Optional <strong>LED marker lights &amp; custom fleet signage</strong></li>
-                </ul>
-                <button type="button" class="btn btn-outline btn-block load-preset-btn" data-preset="hiway">Load Hi-Way in 3D Builder ↑</button>
-              </div>
-            </article>
-
-            <!-- CARD 2: ROAD TRAIN -->
-            <article class="product-card product-card-featured">
-              <div class="product-stage">
-                <span class="prod-tag prod-tag-red">FLAGSHIP OUTBACK · 90MM / 106MM</span>
-                <img src="./assets/cutout-t950-roadtrain.webp" alt="GOZBAR Road Train heavy-duty bullbar fitted to maroon and white Kenworth T950" loading="lazy" width="800" height="920" />
-              </div>
-              <div class="product-body">
-                <h3>Road Train Bullbar</h3>
-                <p>Maximum long-haul &amp; outback animal-strike protection — heavy-section posts, multi-knuckle lower bracing, and serious 20-tonne recovery hardware.</p>
-                <ul class="spec-bullets">
-                  <li><strong>90mm Standard Posts &amp; Tubing</strong> — upgradeable to <strong>106mm HD</strong></li>
-                  <li><strong>4-Post Standard</strong> with optional <strong>5th Centre Post</strong></li>
-                  <li><strong>1, 2 (Radar), 3, or 4 Knuckles</strong> + Bottom Tube or Rail</li>
-                  <li><strong>2–4 Chrome Eyebolts &amp; 20t Steel Tow Pin</strong></li>
-                  <li>Spotlight strips, alloy plate mount &amp; mudflap provisions</li>
-                </ul>
-                <button type="button" class="btn btn-primary btn-block load-preset-btn" data-preset="roadtrain">Load Road Train in 3D Builder ↑</button>
-              </div>
-            </article>
-
-            <!-- CARD 3: BUMPERS -->
-            <article class="product-card">
-              <div class="product-stage">
-                <span class="prod-tag">CITY &amp; LINEHAUL · TEXAS STYLE</span>
-                <img src="./assets/cutout-bumper-kw.webp" alt="GOZBAR custom mirror-polished bumper fitted to Kenworth truck" loading="lazy" width="730" height="920" />
-              </div>
-              <div class="product-body">
-                <h3>Custom Bumpers</h3>
-                <p>Clean, sharp front-end presence when overall combination length is tight or the truck runs metro &amp; regional corridors — finished to show-truck mirror shine.</p>
-                <ul class="spec-bullets">
-                  <li><strong>Black or Red Steel Backing Plate</strong> standard</li>
-                  <li><strong>Custom Chassis-Matched Colour</strong> backing plates available</li>
-                  <li><strong>Corrosion-Resistant Alloy Number Plate Mount</strong></li>
-                  <li>Built-in <strong>mudflap provisions</strong> + optional marker lights &amp; signage</li>
-                  <li>Precision-fitment for Kenworth, Western Star, DAF &amp; MACK</li>
-                </ul>
-                <button type="button" class="btn btn-outline btn-block load-preset-btn" data-preset="bumper">Load Bumper in 3D Builder ↑</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- RECENT REAL INSTALLS GALLERY (#gallery) -->
-      <section class="section section-alt" id="gallery">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">FRESH OUT OF 251 O’MARA RD, WELLCAMP</span>
-            <h2>RECENT GOZBAR INSTALLS ON AUSTRALIAN RIGS.</h2>
-            <p class="section-sub">Every photograph below is a genuine Gozbar build fitted to real working rigs across Queensland and interstate.</p>
-          </div>
-
-          <div class="gallery-grid">
-            <figure class="gal-card gal-wide">
-              <img src="./assets/mack-superliner-shed.webp" alt="Mack Superliner inside workshop fitted with mirror-polished GOZBAR Road Train bullbar" loading="lazy" width="1200" height="760" />
-              <figcaption><strong>MACK Superliner</strong> · 4-Post Mirror-Polished Road Train Bar</figcaption>
-            </figure>
-            <figure class="gal-card">
-              <img src="./assets/k200-hiway.webp" alt="Black and gold Kenworth K200 fitted with GOZBAR Hi-Clearance Hi-Way bullbar" loading="lazy" width="960" height="640" />
-              <figcaption><strong>Kenworth K200</strong> · Hi-Clearance Hi-Way Spec</figcaption>
-            </figure>
-            <figure class="gal-card">
-              <img src="./assets/kw-pipe-roadtrain.webp" alt="Kenworth hauling pipe fitted with GOZBAR Road Train bullbar" loading="lazy" width="960" height="640" />
-              <figcaption><strong>Kenworth Pipe-Hauler</strong> · Heavy Outback Road Train</figcaption>
-            </figure>
-            <figure class="gal-card">
-              <img src="./assets/kw-t909-white.webp" alt="White Kenworth T909 fitted with GOZBAR 4-post aluminium bullbar" loading="lazy" width="960" height="640" />
-              <figcaption><strong>Kenworth T909</strong> · Clean White &amp; Mirror Alloy</figcaption>
-            </figure>
-            <figure class="gal-card">
-              <img src="./assets/kw-front-bluesky.webp" alt="Kenworth fitted with GOZBAR bullbar under clear Queensland sky" loading="lazy" width="900" height="960" />
-              <figcaption><strong>Kenworth Outback Spec</strong> · Twin Spotlight Strips</figcaption>
-            </figure>
-            <figure class="gal-card">
-              <img src="./assets/kw-sunset-yard.webp" alt="Black and white Kenworth with GOZBAR bullbar at Wellcamp yard at dusk" loading="lazy" width="900" height="960" />
-              <figcaption><strong>Kenworth Dusk Delivery</strong> · Ready for the Warrego</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- REPAIRS, POLISHING & GRAEME "GOZ" DAWSON STORY (#repairs) -->
-      <section class="section" id="repairs">
-        <div class="container story-grid">
-          <div class="story-card">
-            <span class="eyebrow">ON-SITE REPAIRS &amp; MIRROR REPOLISHING · WELLCAMP</span>
-            <h2>RESTORED. POLISHED. BACK ON THE ROAD.</h2>
-            <p>
-              Copped a roo strike or need a tired bar brought back to showroom mirror finish? Our Wellcamp fabricators straighten, re-weld, and repair damaged bullbars and bumpers to factory structural strength — working directly alongside <strong>Cutting Edge Metal Polishing</strong> right on-site at 251 O’Mara Road.
-            </p>
-
-            <div class="floating-bar-showcase">
-              <img src="./assets/cutout-gozbar-mudflaps.webp" alt="GOZBAR structural aluminium bullbar with branded GOZBAR Truck Bullbars mudflaps" loading="lazy" width="960" height="911" />
-              <div class="floating-bar-caption">
-                <strong>One-Stop Wellcamp Turnaround</strong>
-                <span>Structural fab repairs + Cutting Edge Metal Polishing under one roof — zero double-handling or weeks waiting between shops.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="story-card story-card-heritage">
-            <span class="eyebrow">BUILT BY TRUCKIES, FOR TRUCKIES · EST. FEB 2024</span>
-            <h2>HOW GOZBAR STARTED.</h2>
-            <p>
-              In early 2024, <strong>Graeme “Goz” Dawson</strong> — founder of <strong>Dawson’s Haulage</strong> — hit the same wall every Aussie transport operator hates: months-long bullbar wait times leaving brand-new trucks unprotected.
-            </p>
-            <p>
-              Instead of waiting, Goz pulled together a crew of seasoned heavy fabricators with <strong>50+ combined years of bullbar craft</strong> right in Wellcamp, QLD. What started to protect Dawson’s own fleet quickly snowballed into <strong>200+ bullbars</strong> shipped nationwide to owner-drivers, fleets, and major truck dealerships — keeping real turnaround at <strong>4–6 weeks</strong>.
-            </p>
-
-            <div class="pillars-mini">
-              <div class="pillar-box">
-                <strong>Australian Materials</strong>
-                <span>Locally sourced structural-grade alloy &amp; heavy steel — thickest appropriate section.</span>
-              </div>
-              <div class="pillar-box">
-                <strong>Deal Direct</strong>
-                <span>Direct to owner-drivers, fleets &amp; dealerships for Australia’s sharpest pricing.</span>
-              </div>
-              <div class="pillar-box">
-                <strong>Nationwide Freight</strong>
-                <span>Shipped securely across QLD, NSW, VIC, SA, WA &amp; NT — or fitted on-site in Wellcamp.</span>
-              </div>
-              <div class="pillar-box">
-                <strong>4–6 Week Build Queue</strong>
-                <span>Streamlined Wellcamp production line built to beat legacy 4–6 month wait times.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- DIRECT QUOTE & WELLCAMP CONTACT (#quote) -->
-      <section class="section section-alt" id="quote">
-        <div class="container contact-grid">
-          <div class="contact-left">
-            <img class="footer-brand-logo" src="./assets/gozbar-logo.webp" alt="GOZBAR Truck Bullbars official logo" loading="lazy" width="440" height="150" />
-            <h2>NO BULL. JUST BAR. GET YOURS BOOKED IN.</h2>
-            <p>
-              Use the live <strong>3D Bar Builder</strong> above to lock in your exact specs, or give the Wellcamp workshop a ring direct for current build-slot availability, dealership pricing, or repair bookings.
-            </p>
-
-            <div class="workflow-steps">
-              <div class="wf-step"><span>01</span><strong>Pick Spec &amp; Rig</strong></div>
-              <div class="wf-step"><span>02</span><strong>Wellcamp Alloy Fab</strong></div>
-              <div class="wf-step"><span>03</span><strong>Backing Paint &amp; Polish</strong></div>
-              <div class="wf-step"><span>04</span><strong>Fit or Ship (4–6 Wks)</strong></div>
-            </div>
-          </div>
-
-          <div class="contact-right">
-            <span class="eyebrow">WELLCAMP HQ · SALES, FITMENT &amp; REPAIRS</span>
-            <h3>GOZBAR Truck Bullbars</h3>
-            <div class="contact-rows">
-              <a class="contact-row" href="tel:0499030050">
-                <span class="c-label">Direct Phone</span>
-                <span class="c-val">0499 030 050</span>
-              </a>
-              <a class="contact-row" href="mailto:sales@gozbar.com.au">
-                <span class="c-label">Sales &amp; Quotes</span>
-                <span class="c-val">sales@gozbar.com.au</span>
-              </a>
-              <div class="contact-row">
-                <span class="c-label">Workshop &amp; Fitting Bay</span>
-                <span class="c-val">251 O’Mara Road, Wellcamp QLD 4350</span>
-              </div>
-              <div class="contact-row">
-                <span class="c-label">Truck Makes Supported</span>
-                <span class="c-val">Kenworth · Western Star 48/4900 · DAF CF · MACK Superliner &amp; Titan</span>
-              </div>
-            </div>
-
-            <a class="btn btn-primary btn-block" href="mailto:sales@gozbar.com.au?subject=GOZBAR%20Bullbar%20Quote%20Enquiry">
-              Request a Quote — sales@gozbar.com.au
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>GOZBAR Truck Bullbars</strong>
-          <p>251 O’Mara Road, Wellcamp QLD 4350 · 0499 030 050 · sales@gozbar.com.au · Australian Made, Driver Approved</p>
-        </div>
-        <div class="footer-credit">
-          <span>Interactive 3D demo by</span>
-          <a href="https://urbanprintstudio.com.au/cad-gurus" target="_blank" rel="noopener noreferrer">Urban Print Studio Melbourne &amp; CAD GURUs</a>
-          <span>— Link expires 15 Jan 2027</span>
-        </div>
-      </div>
-    </footer>
   </div>
 
   <script src="./app.js"></script>
